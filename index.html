@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Malang Anti Bingung</title>
+<meta name="claude:search" content="Website trip Malang dan Batu dalam bahasa Indonesia: rundown harian berbentuk kartu bergambar, peta yang bisa digeser dengan penginapan dan tempat tujuan, ceklis, hitung budget, link TikTok dan rute. Tampilan seperti situs travel.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#14201b;--mut:#65716b;--line:#e6e8e4;--acc:#0f7a5a;--acc2:#ff6a3d;--land:#e8ece4;--road:#fff;--casing:#b9c0b4;--rust:#e4572e;--sh:0 1px 2px #0000000d,0 10px 30px #00000012;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1311;--card:#171e1b;--ink:#eef3f0;--mut:#93a29a;--line:#27312c;--acc:#3ecf9d;--land:#1b221e;--road:#59645d;--casing:#0b0f0d;--sh:0 10px 30px #0006;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e1311;--card:#171e1b;--ink:#eef3f0;--mut:#93a29a;--line:#27312c;--acc:#3ecf9d;--land:#1b221e;--road:#59645d;--casing:#0b0f0d;--sh:0 10px 30px #0006;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.025em;font-weight:800}
+a{color:var(--acc);text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 20px;border-radius:99px;font-weight:700;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--sh)}.btn:active{transform:scale(.95)}
+.btn.pri{background:var(--acc2);border-color:var(--acc2);color:#fff}.btn.on{background:var(--acc);border-color:var(--acc);color:#fff}
+nav{position:fixed;inset:0 0 auto;z-index:1000;transition:background .3s,box-shadow .3s;color:#fff}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+nav b{font-size:17px;letter-spacing:-.02em}nav a{color:inherit;font-weight:600;font-size:13px;margin-left:16px}
+nav.solid{background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+@media(max-width:420px){nav a{margin-left:11px}nav b span{display:none}}
+.hero{position:relative;height:92svh;min-height:540px;max-height:860px;overflow:hidden;color:#fff;display:flex;align-items:flex-end}
+.hero .art{position:absolute;inset:-4% 0 0;width:100%;height:108%;aspect-ratio:auto;will-change:transform;animation:zoom 18s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#0006,#0000 25%,#0000 45%,#000d)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:34px}
+.hero h1{font-size:clamp(44px,11vw,88px);margin:10px 0}.hero p{margin:0 0 18px;opacity:.85;max-width:420px}
+.pill{display:inline-block;padding:6px 13px;border-radius:99px;background:#ffffff26;backdrop-filter:blur(8px);font-size:12px;font-weight:700}
+.cd{display:flex;gap:8px;margin:0 0 20px}.cd div{background:#ffffff1f;backdrop-filter:blur(10px);border:1px solid #ffffff30;border-radius:14px;padding:8px 0;width:68px;text-align:center}
+.cd b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.cd small{font-size:11px;opacity:.8}
+@keyframes zoom{to{transform:scale(1.12)}}
+section.sec{padding:54px 0 0}.sec h2{font-size:clamp(28px,6vw,40px)}.sec>.wrap>p{color:var(--mut);margin:8px 0 18px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 0}.chips .btn{flex:none;padding:9px 17px}
+.chips [aria-selected=true],.chips [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:14px 0}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .6s}
+.tabs{position:sticky;top:60px;z-index:600;background:var(--bg);padding:8px 0}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));margin-top:16px}
+[data-day][hidden]{display:none}.dayhead p{color:var(--mut);margin:4px 0 0}
+.it{background:var(--card);border-radius:22px;overflow:hidden;box-shadow:var(--sh);cursor:pointer;transition:transform .35s,box-shadow .35s,opacity .6s;position:relative}
+.it:hover{transform:translateY(-6px)}.it:active{transform:scale(.97)}
+.ph{position:relative;overflow:hidden}.art{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;transition:transform .7s}
+.it:hover .art{transform:scale(1.08)}
+.badge{position:absolute;left:12px;top:12px;background:#fffffff0;color:#14201b;border-radius:99px;padding:4px 11px;font-size:12px;font-weight:800}
+.tick{position:absolute;right:12px;top:10px;width:36px;height:36px;border-radius:50%;background:#00000066;color:#fff;font-weight:800;backdrop-filter:blur(6px);transition:.25s}
+.tick[aria-pressed=true]{background:var(--acc);transform:scale(1.1)}
+.it.done .art{filter:grayscale(1);opacity:.6}
+.body{padding:14px 16px 16px}.body h3{font-size:19px}.meta{color:var(--mut);font-size:13px;margin:5px 0 10px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:8px}.foot b{font-size:14px}.foot span{color:var(--acc);font-weight:700;font-size:13px;white-space:nowrap}
+.reveal{opacity:0;transform:translateY(28px)}.reveal.in{opacity:1;transform:none;transition:opacity .6s,transform .6s}
+dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:min(560px,100%);max-width:100%;max-height:90svh;border-radius:26px;overflow:auto;box-shadow:0 30px 80px #0008}
+dialog[open]{animation:up .38s cubic-bezier(.2,.8,.2,1)}dialog::backdrop{background:#000a;backdrop-filter:blur(4px)}
+@media(max-width:600px){dialog{margin:auto 0 0;border-radius:26px 26px 0 0}}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+dialog .in{padding:18px 20px 26px}dialog p{color:var(--mut)}
+.x{position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:50%;background:#000a;color:#fff;z-index:2}
+.tip{background:color-mix(in srgb,var(--acc2) 12%,transparent);border-radius:14px;padding:12px 14px;margin:12px 0;font-size:14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.mapbox{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--sh);margin-top:10px}
+#map{height:70svh;min-height:440px;background:var(--land);z-index:0;font:inherit}
+#gps{position:absolute;right:12px;top:12px;z-index:500;box-shadow:var(--sh)}
+.sheet{position:absolute;left:10px;right:10px;bottom:22px;z-index:500;background:var(--card);border-radius:18px;box-shadow:0 10px 30px #0004;display:flex;gap:12px;padding:10px;align-items:center}
+.sheet .art{width:84px;height:84px;flex:none;aspect-ratio:1;border-radius:12px}.sheet h3{font-size:15px}.sheet p{margin:2px 0 6px;font-size:12px;color:var(--mut)}.sheet .btn{padding:6px 13px;font-size:12px}
+.pin{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--acc);border:2px solid #fff;box-shadow:0 3px 8px #0006;color:#fff;font-weight:800;font-size:12px}
+.pin b{transform:rotate(45deg)}.pin.home{background:var(--acc2);width:38px;height:38px}
+.here{width:18px;height:18px;border-radius:50%;background:#1a73e8;border:3px solid #fff;animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #1a73e899}100%{box-shadow:0 0 0 20px #1a73e800}}
+.area{font-weight:700;font-size:11px;letter-spacing:.1em;color:var(--mut);white-space:nowrap}
+.cols{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.box{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:18px}.box h3{font-size:18px;margin-bottom:8px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:10px 0}
+.row input{width:130px;font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);text-align:right}
+.total{background:var(--ink);color:var(--bg);border-radius:16px;padding:14px 16px;font-weight:800;font-size:18px}
+.box small{color:var(--mut)}
+.ck label{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}.ck label:last-child{border:0}
+.ck input{width:20px;height:20px;flex:none;accent-color:var(--acc)}.ck input:checked+span{text-decoration:line-through;color:var(--mut)}
+#pickout{font-size:22px;font-weight:800;margin-top:14px;min-height:34px}#pickout.pop{animation:up .35s}
+footer{margin-top:60px;padding:30px 0 40px;border-top:1px solid var(--line);color:var(--mut);font-size:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap"><b>Malang<span> Trip</span></b><div><a href="#rundown">Rundown</a><a href="#peta">Peta</a><a href="#budget">Budget</a><a href="#ceklis">Ceklis</a></div></div></nav>
+<header class="hero"><div id="cover"></div><div class="wrap">
+<span class="pill">31 Des 2026 – 3 Jan 2027 · Batu &amp; Malang</span>
+<h1>Empat hari,<br>anti bingung.</h1>
+<p>Semua tempat, rute, harga, dan ceklis. Basecamp: Homestay Sakinah, Oro-Oro Ombo.</p>
+<div class="cd" id="cd"></div>
+<a class="btn pri" href="#rundown">Lihat rundown</a> <a class="btn" href="#peta">Buka peta</a>
+</div></header>
+
+<section class="sec" id="rundown"><div class="wrap"><h2>Rundown</h2><p id="prog"></p><div class="bar"><i id="bari"></i></div></div>
+<div class="wrap"><div class="tabs chips" id="tabs" role="tablist"></div><div id="days"></div></div></section>
+
+<section class="sec" id="peta"><div class="wrap"><h2>Peta kita</h2><p>Oranye itu penginapan, biru itu posisi kita. Geser, cubit, pencet pinnya.</p>
+<div class="chips" id="mchips"></div>
+<div class="mapbox"><div id="map" role="application" aria-label="Peta yang bisa digeser"></div><button class="btn" id="gps">◎ Lokasi gw</button><div class="sheet" id="sheet" aria-live="polite"></div></div></div></section>
+
+<section class="sec"><div class="wrap"><div class="box"><h3>Dia bilang “terserah”</h3><div class="acts"><button class="btn" data-p="makan">Pilihin makan</button><button class="btn" data-p="cafe">Pilihin cafe</button><button class="btn" data-p="hujan">Lagi hujan</button></div><div id="pickout" aria-live="polite"></div></div></div></section>
+
+<section class="sec" id="budget"><div class="wrap"><h2>Budget</h2><p>Ubah angkanya, totalnya ikut.</p><div class="box">
+<div class="row"><label for="pax">Jumlah orang</label><input id="pax" type="number" inputmode="numeric" min="1" value="2"></div>
+<div class="row"><label for="hotel">Homestay per malam</label><input id="hotel" type="number" inputmode="numeric" min="0" step="50000" value="400000"></div>
+<div class="row"><label for="trans">Transport per hari</label><input id="trans" type="number" inputmode="numeric" min="0" step="50000" value="500000"></div>
+<div class="row"><span>Tiket + makan yang masuk budget</span><b id="bAct"></b></div>
+<div class="row"><span>Homestay 3 malam</span><b id="bHot"></b></div>
+<div class="row"><span>Transport 4 hari</span><b id="bTr"></b></div>
+<div class="row total"><span>Total</span><span id="bTot"></span></div>
+<div class="row"><span>+ cadangan 15%</span><b id="bSafe"></b></div>
+<small>Tanpa tiket PP. Harga homestay dari listing Facebook (bisa harga lama), transport tebakan.</small></div></div></section>
+
+<section class="sec" id="ceklis"><div class="wrap"><h2>Sebelum jalan</h2>
+<p>Chat homestay <a href="tel:+6285100175475">0851-0017-5475</a> buat konfirmasi tanggal dan harga Nataru. Pemkot Malang dan Batu gak bikin acara tahun baru. Jalan sekitar Alun-alun Batu tahun lalu ditutup dari 17.00 pas 31 Des. Musim hujan, bawa jas hujan.</p>
+<div class="cols"><div class="box ck"><h3>Persiapan</h3><div id="prep"></div></div><div class="box ck"><h3>Isi tas</h3><div id="pack"></div></div></div></div></section>
+
+<footer><div class="wrap">Gambar di situs ini ilustrasi, bukan foto tempatnya. Harga dicek 28 Des 2026 dari pihak ketiga, cek lagi sebelum bayar. Video TikTok dipilih dari judul dan caption. Lokasi dari Google; jalur, jarak, waktu dari OSRM (© OpenStreetMap contributors), tanpa macet.<br><br><button class="btn" id="reset">Reset semua ceklis</button></div></footer>
+<dialog id="dlg" aria-label="Detail tempat"></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const T=u=>'https://www.tiktok.com/'+u;
+// id,time,name,desc,price lo,price hi (per orang),opts
+const I=(id,time,name,desc,lo,hi,o={})=>({id,time,name,desc,lo,hi,...o});
+const HOME=[-7.893578,112.536155];
+// [km, menit tanpa macet, lat, lng, emoji, warna]
+const G={bakso:[16.8,20,-7.962343,112.636903,'🍜',20],oen:[17.3,19,-7.980704,112.630332,'🍨',330],kayu:[17.5,19,-7.978964,112.629297,'🏘️',30],bns:[0.65,2,-7.896574,112.534536,'🎡',260],jtp2:[1.3,3,-7.888021,112.529544,'🦁',95],jtp3:[2.6,6,-7.896822,112.55279,'🦖',140],chan:[7.9,13,-7.850608,112.53968,'☕',25],ketan:[4.2,5,-7.870953,112.525995,'🍡',350],sant:[11,11,-7.854291,112.485758,'🌷',310],coban:[14.7,22,-7.884646,112.476824,'🌊',195],rasa:[13.1,17,-7.875219,112.483167,'🍽️',160],angkut:[3.3,5,-7.879065,112.518715,'🚗',215],para:[13.2,18,-7.854512,112.49805,'🌃',240],burn:[12.2,14,-7.852582,112.494331,'🌄',15],moru:[19.6,20,-7.761825,112.52551,'⛰️',120],rawon:[17.9,20,-7.983913,112.633981,'🍲',10],mall:[13.4,15,-7.956979,112.618593,'🛍️',280]};
+const art=h=>`linear-gradient(135deg,hsl(${h} 55% 32%),hsl(${h+35} 65% 52%))`;
+const DAYS=[
+{tab:'Kam 31',title:'Kamis 31 Des · Kota Malang lalu naik ke Batu',sub:'Target: udah di hotel Batu sebelum 16.00.',items:[
+I('bakso','11.00','Bakso President','Bakso legendaris pinggir rel. Jl. Batanghari.',20000,35000,{tt:T('@rumaagil/video/7340524364363746565'),tip:'Datang sebelum jam makan siang biar gak antre panjang.'}),
+I('oen','12.30','Toko Oen','Resto zaman kolonial, buat es krim dan foto. Jl. Basuki Rahmat.',30000,60000,{est:1,q:'toko oen malang'}),
+I('kayu','13.30','Kayutangan Heritage','Jalan santai di kampung heritage, kuliner dan ngopi. Tiket kampung sekitar Rp5rb.',25000,50000,{tt:T('@wawan_rde/video/7589181947549633799'),tt2:T('@zona.review/video/7323140585689287942'),tip:'Mobil parkir di sisi barat jalan atau gedung parkir.'}),
+I('naik','15.00','Naik ke Batu + check-in Homestay Sakinah','Dari tol bisa keluar Singosari, lalu Jl. Atletik (Karangploso).',0,0,{free:1,tip:'Makin sore makin macet. Jangan molor.',map:'Homestay Sakinah Jl Gondorejo 892 Batu'}),
+I('bns','19.00','Tahun baruan di BNS','Pasar malam + wahana. Masuk Rp45rb (hari kerja), terusan sekitar Rp115rb.',45000,125000,{q:'batu night spectacular tahun baru',map:'Batu Night Spectacular',tip:'Jalan kaki aja dari homestay (±10 menit), gak usah pusing parkir. Jam normal sampai 23.00. Cek IG-nya apakah diperpanjang pas malam tahun baru. Kalau enggak, hitung mundur di hotel.'}),
+I('gala','19.00','Alternatif: gala dinner hotel','Lebih tenang dan romantis, gak kena macet. Contoh mewah: The Singhasari, paket 2 malam mulai Rp5,85 juta (30 Des–1 Jan). Tanya hotel lu sendiri.',0,0,{alt:1,free:1,noprice:'tergantung hotel',map:'The Singhasari Resort Batu'})]},
+{tab:'Jum 1',title:'Jumat 1 Jan · Jatim Park + Alun-alun',sub:'Libur nasional, anggap harga weekend dan rame.',items:[
+I('jtp2','08.30','Jatim Park 2 (Secret Zoo + Museum Satwa)','Kebun binatang modern, paling aman buat date. Buka sekitar 08.30–16.30.',200000,200000,{q:'jatim park 2 secret zoo review',map:'Jawa Timur Park 2 Batu',tip:'Beli tiket online dari malam sebelumnya. Lewat Junrejo → Jalibar Oro-Oro Ombo buat hindari pusat kota.'}),
+I('jtp3','10.00','Alternatif: Jatim Park 3 (Dino Park)','Dinosaurus + Legend Star, banyak area indoor. Cocok kalau hujan. Buka 10.00–20.00.',140000,170000,{alt:1,tt:T('@bibilcuu/video/7524875183090421048'),tt2:T('@bibilcuu/video/7508362864797797688'),map:'Jawa Timur Park 3 Batu'}),
+I('chan','16.00','Cafe sore: Chanten, Bumiaji','Cafe view 360° buat sunset.',35000,75000,{est:1,tt:T('@esteh_lesssugar/video/7463077712551365893'),map:'Chanten cafe Bumiaji Batu'}),
+I('ketan','19.30','Alun-alun Batu + Pos Ketan Legenda','Naik bianglala, jajan ketan (Rp6–20rb per porsi).',20000,50000,{est:1,q:'pos ketan legenda batu',map:'Pos Ketan Legenda 1967 Batu',tip:'Parkir di Lapangan KONI Batu kalau pusat kota penuh.'})]},
+{tab:'Sab 2',title:'Sabtu 2 Jan · Pujon pagi, sunset dari atas',sub:'Outdoor pagi dan siang fleksibel kalau hujan.',items:[
+I('sant','08.00','Florawisata Santerra, Pujon','Taman bunga + spot foto. Reguler Rp35rb, terusan 10 wahana Rp85rb. Buka 08.00.',35000,85000,{tt:T('@nabilatravel/video/7440318913193282872'),map:'Florawisata Santerra de Laponte'}),
+I('coban','08.00','Alternatif: Coban Rondo','Air terjun 84 m + taman labirin. Rp35–40rb.',35000,40000,{alt:1,q:'coban rondo 2026',map:'Coban Rondo',tip:'Kalau hujan deras, skip air terjun.'}),
+I('rasa','11.30','Makan siang: Rasa Maya','Resto view pegunungan di kawasan Coban Rondo.',60000,120000,{est:1,tt:T('@adillaw_/video/7542128750046039301'),map:'Rasa Maya Kanana Retreat Pujon'}),
+I('angkut','14.00','Museum Angkut','Koleksi kendaraan + set ala Eropa, fotonya bagus. Umumnya buka 12.00–20.00.',110000,110000,{tt:T('@ayuskmr/video/7389857973150993670'),q:'museum angkut batu review',map:'Museum Angkut Batu'}),
+I('para','17.30','Paralayang / Taman Langit Gunung Banyak','City light Batu dari atas. Tiket sekitar Rp15rb + jajan.',30000,75000,{est:1,tt:T('@tamanlangitmalang/video/7607700321728630036'),map:'Taman Langit Gunung Banyak Batu',tip:'Kabut atau hujan? Skip, jalannya nanjak. Ganti cafe. Ini spot paling pas buat momen serius.'})]},
+{tab:'Min 3',title:'Minggu 3 Jan · Santai, turun, oleh-oleh, pulang',sub:'Sisain jeda 2–3 jam ekstra buat macet arus balik.',items:[
+I('burn','05.30','Sunrise di Burning Bar (opsional)','Cafe alam di perbatasan Malang–Batu, menu Rp15–40rb.',20000,40000,{tt:T('@khurilmifathur_/video/7651847230890069266'),map:'Burning Bar Batu Malang',tip:'Harus pagi banget biar gak antre.'}),
+I('moru','10.00','Alternatif: Moruyard by Arjuna Hill','Buat yang gak mau bangun subuh. View perbukitan, tapi jauh: hampir 20 km ke utara. Buka 10.00.',35000,75000,{alt:1,est:1,tt:T('@sedikitrandom_/video/7632979662590823700'),map:'Moruyard Arjuna Hill Batu'}),
+I('rawon','12.00','Check-out, makan Rawon Nguling','Rawon legendaris di kota. Jl. Zainul Arifin.',35000,60000,{est:1,q:'rawon nguling malang',map:'Rawon Nguling Malang'}),
+I('mall','13.30','Mall: Matos atau MOG','Ngadem, nonton, atau nunggu jam pulang. Buka sekitar 10.00–21.00/22.00.',0,0,{free:1,q:'malang town square matos',map:'Malang Town Square'}),
+I('oleh','15.00','Oleh-oleh lalu pulang','Keripik tempe, pia, apel/olahan apel.',75000,150000,{est:1,q:'oleh oleh khas malang',map:'pusat oleh oleh Malang'})]},
+{tab:'Bonus',title:'Bonus: Bromo (kalau kuat begadang)',sub:'Buka tanggal 1–5 Jan (tutup 6–7 Jan). Berangkat tengah malam, jadi ganti acara pagi di hari itu.',items:[
+I('bromo','00.00','Open trip Bromo sunrise dari Malang','Jeep + transport. Tiket masuk akhir pekan/libur Rp79rb, kadang belum termasuk paket. Harga trip acuan 2025, pas tahun baru kemungkinan lebih mahal.',300000,500000,{alt:1,est:1,q:'open trip bromo dari malang',map:'Gunung Bromo',tip:'Kalau mau, paling masuk akal malam 2→3 Jan. Booking hari ini dan cek status gunungnya.'})]}];
+
+const PREP=['Konfirmasi Homestay Sakinah (31, 1, 2 malam) + harga Nataru','Amankan tiket PP ke Malang','Booking mobil/motor atau sopir','Beli tiket Jatim Park & Museum Angkut online','Tentuin acara malam tahun baru (BNS / hotel) + reservasi','Tanya dia: mau Bromo atau enggak, ada alergi/pantangan apa','Simpan offline: alamat hotel & screenshot tiket'];
+const PACK=['Jaket (dan satu cadangan buat dia)','Jas hujan / payung lipat','Sepatu yang enak buat jalan','Powerbank + charger','Obat pribadi, tolak angin, antimo','Uang cash (parkir, jajan)','KTP & SIM','Kantong plastik buat baju basah'];
+const PICK={makan:['Bakso President','Rawon Nguling','Puthu Lanang (±Rp15rb, jajanan sore)','Pos Ketan Legenda','Toko Oen','Orem-orem khas Malang','Cwie mie Malang'],cafe:['Chanten (view 360°)','Moruyard (perbukitan)','Rasa Maya (pegunungan)','Burning Bar (alam, simpel)','Rockhills Batu (±Rp25–75rb)','Omah Kitir (±Rp20–75rb)'],hujan:['Museum Angkut (sebagian indoor)','Jatim Park 3 Dino Mall','Lippo Plaza Batu','Matos / MOG','Balik hotel, pesen makan, nonton. Ini juga date.']};
+
+
+const ROUTE="bakso:-78937,1125362,3,25,10,1,1,91,8,6,-60,80,-33,20,-21,39,-21,67,-1,51,-13,37,-36,22,-26,39,-53,53,-20,42,-65,82,25,14,-44,39,-60,79,-34,59,-18,40,27,16,-25,49,5,25,-4,22,-25,62,-60,-21,-102,-23,-2,7,-43,-15;kayu:-78937,1125362,3,25,10,1,1,91,8,6,-60,80,-33,20,-21,39,-21,67,-1,51,-13,37,-36,22,-26,39,-52,51,-21,44,-55,72,-23,21,-45,-1,-109,76,-51,-15,-33,2,-28,16,-23,21,7,29,-56,80,-7,24,-46,28,-58,-3,-18,12,-19,-3,-6,52,-7,-2,-16,-31,-11,-5,14,-13;jtp3:-78937,1125362,2,11,1,14,0,1,9,-1,1,1,3,25,0,25,-1,16,-1,25,8,6,-13,15,-32,42,-1,-1,-10,-4,5,-8;chan:-78937,1125362,-5,-30,32,-6,15,-12,11,-2,12,-10,11,1,20,-14,14,7,19,-4,22,-84,6,-1,33,3,0,10,6,9,14,1,37,15,43,22,77,2,43,6,-2,11,15,8,2,13,8,0,2,7,-2,16,-13,10,-3,14,0,10,5,0,1,6,5,2,-3,4,6,19;ketan:-78937,1125362,-5,-30,32,-6,15,-12,11,-2,12,-10,11,1,14,-8,6,-6,3,0,5,6,6,1,10,0,9,-4,3,-6,20,-79,38,3,0,10,6,9,14,1,12,6,4,24;sant:-78937,1125362,-5,-30,32,-6,15,-12,11,-2,12,-10,11,1,20,-14,14,7,19,-4,23,-85,38,3,0,10,6,9,14,1,26,11,35,-131,23,-64,-5,-14,1,-19,-2,-8,-22,-27,1,-8,11,-4,0,-3,-6,-5,-8,2,-17,-17,-9,1,-14,-29,18,-11,1,-12,17,0,3,3,15,-4,7,-15,18,3,6,6,16,2,26,-18,1,-15,12,7,21,-7,9,3;coban:-78937,1125362,-5,-30,32,-6,15,-12,11,-2,12,-10,11,1,20,-14,14,7,19,-4,23,-85,38,3,0,10,6,9,14,1,26,11,35,-131,23,-64,-5,-14,1,-19,-2,-8,-22,-27,1,-8,11,-4,0,-3,-6,-5,-8,2,-17,-17,-9,1,-14,-29,18,-11,1,-12,17,0,3,3,15,-4,7,-15,18,3,6,6,16,2,26,-20,1,-13,-4,-4,-1,-9,-19,-22,-23,-1,-5,14,4,18,-9,9,-26,4,-6,-5,-23,0,-7,-4,-3,-6,1,-33,-24,4,-32,-15,-23,-4,-4,2,-6,-5,-13,2,-8,-18,-9,-9,-12,-4,-7,3;para:-78937,1125362,-5,-30,32,-6,15,-12,11,-2,12,-10,11,1,20,-14,14,7,19,-4,23,-85,38,3,0,10,6,9,14,1,26,11,35,-131,23,-64,-5,-14,1,-19,-2,-8,-22,-27,1,-8,11,-4,0,-3,-6,-5,-8,2,-17,-17,-9,1,-14,-27,2,-4,16,-9,1,-12,17,0,3,3,15,-4,7,-15,18,3,6,6,16,2,26,-18,1,-15,5,1,7,6,25,-6,14,14,4,0,-20,42,9,7,1,5,11,-2,3,20,7,0,-6,7,-22,7,6,12,-10,-6,6,19;moru:-78937,1125362,-5,-30,101,-43,33,3,24,-85,37,3,6,19,101,40,418,32,205,-29,21,-24,49,-18,8,-22,5,13,31,-2,63,39,25,-16,-10,28,18,9,3,19,19,-28,18,-1,59,51,20,-3,17,-21,15,4,4,-20,37,-10,-4,-12;rawon:-78937,1125362,3,25,10,1,1,91,8,6,-60,80,-33,20,-21,39,-21,67,-1,51,-13,37,-36,22,-26,39,-52,51,-21,44,-55,72,-23,21,-45,-1,-109,76,-51,-15,-33,2,-28,16,-23,21,7,29,-56,80,-9,22,-134,-52,-51,68,-11,41,-16,-2,-8,27,5,1;mall:-78937,1125362,3,25,10,1,1,91,8,6,-60,80,-33,20,-19,36,-23,71,-3,58,-14,32,-33,19,-26,39,-52,51,-21,44,-74,91,-48,1,-110,76,-45,-15,-46,4,-44,35,7,28,-14,29;jtp2:-78937,1125362,-2,-12,-3,-18,10,-2,15,-2,7,-2,2,-1,6,-6,7,-5,1,-1,7,0,3,-1,2,-2,5,-4,0,-2,-1,-1,-4,-4,-2,1,2,-3,2,-1;angkut:-78937,1125362,-5,-30,32,-6,15,-12,11,-2,12,-10,11,1,14,-8,6,-6,3,0,5,6,6,1,10,0,10,-4,25,-98,-1,-2,1,-9,-5,0";
+// Foto asli: taruh filenya di folder photos/, lalu tulis di sini, contoh {bakso:'photos/bakso.jpg'}
+const PHOTOS={};
+const $=s=>document.getElementById(s),KEY='mlg-v1';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const all=DAYS.flatMap(d=>d.items),byId=id=>all.find(i=>i.id===id);
+const nm=i=>i.name.replace('Alternatif: ','');
+/* ---------- ilustrasi poster ---------- */
+const P=(d,f,x='')=>`<path d="${d}" fill="${f}" ${x}/>`,C=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`,R=(x,y,w,h,f,rx=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}"/>`;
+const many=(n,f)=>Array.from({length:n},(_,i)=>f(i,(i*73%97)/97,(i*41%89)/89)).join('');
+const hills=(a,b,y=100)=>P(`M0 ${y+20}L60 ${y-30}L105 ${y}L180 ${y-55}L255 ${y+5}L300 ${y-25}L360 ${y+15}V180H0Z`,a)+P(`M0 ${y+40}Q90 ${y} 180 ${y+35}T360 ${y+25}V180H0Z`,b);
+const table=R(0,140,360,40,'#7a4a2c')+R(0,140,360,5,'#94613c');
+const cup=x=>P(`M${x} 112h38l-5 34h-28z`,'#f2ead8')+P(`M${x+37} 118q18 2 -3 18`,'none','stroke="#f2ead8" stroke-width="4"')+P(`M${x+12} 104q-8-12 3-22M${x+25} 104q-8-12 3-22`,'none','stroke="#fff" stroke-width="2" opacity=".6"');
+const bowl=(soup,bits)=>R(0,0,360,180,'#2f4a3d')+R(0,118,360,62,'#7a4a2c')+P('M95 92h170q-6 62-85 66-79-4-85-66z','#e9e1cc')+`<ellipse cx="180" cy="92" rx="85" ry="22" fill="#f6f1e2"/><ellipse cx="180" cy="93" rx="72" ry="16" fill="${soup}"/>`+bits+P('M122 122q58 16 116 0','none','stroke="#2e5d86" stroke-width="4"')+P('M236 80L318 22M248 84L326 36','none','stroke="#c99a5b" stroke-width="4"')+P('M150 66q-10-16 4-30M185 62q-10-16 4-30M214 68q-10-16 4-30','none','stroke="#fff" stroke-width="3" opacity=".35"');
+const SCENE={
+ bakso:()=>bowl('#b9822f',C(155,90,15,'#8d6b55')+C(186,95,14,'#9a7760')+C(212,89,12,'#8d6b55')+many(9,(i,a,b)=>C(125+a*110,86+b*14,2.5,'#5f8a3a'))),
+ rawon:()=>bowl('#23170f',many(5,(i,a,b)=>R(135+i*19,84+b*10,15,11,'#6a3d26',3))+C(222,90,9,'#f3e6c4')+C(222,90,4,'#e6a62a')),
+ ketan:()=>R(0,0,360,180,'#6d3340')+table+`<ellipse cx="180" cy="136" rx="112" ry="20" fill="#e9e1cc"/>`+P('M108 134q10-52 72-52t72 52z','#f7f1de')+P('M130 104q50-34 100 0l-8 8q-8-8-14 6-12-14-22 0-14-12-22 2-12-14-20-4z','#5a3218')+many(30,(i,a,b)=>R(130+a*100,88+b*20,6,2,'#f0c65a')),
+ oen:()=>R(0,0,360,180,'#c9a27a')+many(9,i=>R(i*44,0,22,140,'#bd9068'))+table+P('M150 92h60l-22 38v10h18v6h-52v-6h18v-10z','#e8f0ee',' opacity=".85"')+C(166,84,19,'#e7b7b0')+C(195,84,19,'#f3e3b5')+C(181,64,18,'#6b4228')+C(183,45,6,'#a8252f'),
+ kayu:()=>R(0,0,360,180,'#e8b974')+C(300,40,24,'#f8e3ae')+many(6,(i,a)=>{const h=70+a*45,x=i*60,c=['#a9482a','#2f5141','#d8c7a0','#44607a'][i%4];return R(x,150-h,56,h,c)+P(`M${x-3} ${150-h}L${x+28} ${126-h}L${x+59} ${150-h}Z`,'#5b2f22')+many(4,k=>R(x+10+(k%2)*22,160-h+Math.floor(k/2)*24,14,16,'#f6e3a8',7))})+R(0,148,360,32,'#4a453d')+many(8,i=>R(i*48+8,163,22,3,'#e9dfc4'))+R(178,92,4,58,'#222')+C(180,90,8,'#ffe08a'),
+ naik:()=>R(0,0,360,180,'#9fc0c4')+hills('#5d7f6a','#37573f')+R(130,92,100,60,'#efe5cc')+P('M118 96L180 54L242 96Z','#a9482a')+R(170,118,22,34,'#5b3a26')+R(140,108,20,18,'#f2c464')+R(202,108,20,18,'#f2c464'),
+ bns:()=>R(0,0,360,180,'#141a33')+many(40,(i,a,b)=>C(a*360,b*90,1,'#fff'))+P('M180 80L138 170M180 80L222 170','none','stroke="#8f96b8" stroke-width="6"')+C(180,80,62,'none','stroke="#8f96b8" stroke-width="3"')+many(12,i=>{const t=i*Math.PI/6,x=180+62*Math.cos(t),y=80+62*Math.sin(t);return P(`M180 80L${x} ${y}`,'none','stroke="#8f96b8"')+C(x,y,8,['#f4c04e','#e0604f','#59b7a6'][i%3])})+many(5,(i,a,b)=>{const x=30+i*75,y=20+b*45;return many(10,k=>{const t=k*.628;return P(`M${x+5*Math.cos(t)} ${y+5*Math.sin(t)}L${x+17*Math.cos(t)} ${y+17*Math.sin(t)}`,'none',`stroke="${['#ffd76a','#ff8d7a','#8fe0d0'][i%3]}" stroke-width="2"`)})})+R(0,160,360,20,'#0c1022'),
+ gala:()=>R(0,0,360,180,'#3a1f2b')+many(30,(i,a,b)=>C(a*360,b*90,3+a*5,'#f2c464','opacity=".25"'))+table+R(100,96,8,44,'#eee')+C(104,86,7,'#ffb347')+P('M150 80h34q0 28-17 30-17-2-17-30zM210 80h34q0 28-17 30-17-2-17-30z','#f1d9a0',' opacity=".8"')+P('M167 110v30M227 110v30','none','stroke="#eee" stroke-width="3"'),
+ jtp2:()=>R(0,0,360,180,'#f0c27b')+C(80,62,30,'#f8e1a6')+hills('#c48a55','#8a6a3a',125)+P('M210 165V112l8-4v-66l-8-4 4-12 24 2 10 12-14 6-4 62 40 4 6 50h-8l-8-34h-24l-6 37h-8v-37z','#5a3a22')+many(8,(i,a,b)=>C(224+a*30,50+b*75,4,'#c48a55'))+R(60,110,8,55,'#4d3a24')+`<ellipse cx="64" cy="104" rx="46" ry="16" fill="#4f6b3a"/>`,
+ jtp3:()=>R(0,0,360,180,'#d9795a')+C(280,55,32,'#f6d08a')+hills('#8c4b4a','#3f4a35',120)+P('M60 150q50-10 80-48 14-18 42-16l18-40 30-6 24 12-6 14-24-2-12 34q-4 30-24 38v34h-12v-28h-18v28h-12v-32q-34-2-86 12z','#243524')+C(232,49,3,'#f6d08a'),
+ cafe:()=>R(0,0,360,180,'#b9d3d1')+C(285,45,20,'#fbeec0')+hills('#6f9382','#46695a',92)+R(0,112,360,4,'#2b332c')+many(9,i=>R(i*44+4,112,4,30,'#2b332c'))+table+cup(130)+cup(196),
+ sant:()=>R(0,0,360,180,'#a9cbe0')+hills('#6d9273','#4c7a4a',80)+P('M145 110V72l12-22 12 22v-14l12-24 12 24v14l12-22 12 22v38z','#efe3cd')+many(7,r=>many(34,i=>C(i*11+(r%2)*5,112+r*10,4+r*.4,['#c8423b','#e9b53a','#d6699a','#f1ead8'][r%4]))),
+ coban:()=>R(0,0,360,180,'#24402f')+P('M0 0h140l-10 180H0zM230 0h130v180H220z','#3d5a3c')+P('M160 0h50l10 150h-70z','#dcecee')+P('M172 0v145M190 0v150M202 0v140','none','stroke="#fff" stroke-width="3"')+`<ellipse cx="185" cy="160" rx="100" ry="20" fill="#6fa3a5"/>`+many(30,(i,a,b)=>C(135+a*100,135+b*22,4+b*6,'#fff','opacity=".5"'))+many(40,(i,a,b)=>C((i%2?0:265)+a*95,b*180,9+a*9,'#4f7344','opacity=".75"')),
+ angkut:()=>R(0,0,360,180,'#d9c9a3')+many(5,i=>R(i*76+6,25,62,100,['#9c5a44','#5d7a78','#b98d52'][i%3])+many(4,k=>R(i*76+14+(k%2)*28,38+Math.floor(k/2)*30,18,20,'#f4e8c8',9)))+R(0,135,360,45,'#57524a')+P('M80 140q2-22 34-26l24-30q8-8 22-8h48q14 0 22 12l18 26q34 2 36 26l-4 8H84z','#9e2f2a')+P('M146 90h26v24h-44zM180 90h28l18 24h-46z','#cfe3e6')+C(122,150,19,'#1d1d1b')+C(122,150,8,'#d8d2c2')+C(248,150,19,'#1d1d1b')+C(248,150,8,'#d8d2c2'),
+ para:()=>R(0,0,360,180,'#2b2a55')+R(0,55,360,30,'#7a4668')+R(0,80,360,20,'#c96a4c')+hills('#1b2238','#10151f',100)+many(140,(i,a,b)=>C((i*137)%360,128+b*50,.8+a,'#ffd47a'))+P('M95 45q40-35 80 0-40-12-80 0z','#e0604f')+P('M95 45l40 34 40-34M122 37l13 42 13-42','none','stroke="#eee" stroke-width=".8"')+C(135,83,4,'#eee'),
+ burn:()=>R(0,0,360,180,'#f3b183')+R(0,0,360,50,'#e8957c')+C(180,95,34,'#ffe6a8')+hills('#9b7188','#54566b',95)+many(6,(i,a,b)=>`<ellipse cx="${a*360}" cy="${120+b*30}" rx="70" ry="9" fill="#f6e6da" opacity=".55"/>`)+table+cup(160),
+ mall:()=>R(0,0,360,180,'#a8c3cc')+R(60,40,240,115,'#e7ddc6')+R(45,30,270,14,'#8a4a34')+many(18,i=>R(76+(i%6)*36,58+Math.floor(i/6)*28,24,18,'#4d6f82'))+R(155,118,50,37,'#2b332c')+R(0,155,360,25,'#6b6458'),
+ oleh:()=>R(0,0,360,180,'#c8a55e')+table+P('M90 74h70l8 68H82z','#8a4a34')+P('M108 74q0-30 17-30t17 30','none','stroke="#5b2f22" stroke-width="5"')+R(178,96,70,46,'#2f5141',3)+R(188,72,52,24,'#e9e1cc',3)+C(274,120,22,'#8aa83f')+C(303,126,17,'#b7432f')+P('M274 98q4-14 14-12','none','stroke="#3d5a2a" stroke-width="3"'),
+ bromo:()=>R(0,0,360,180,'#e99a6b')+R(0,0,360,45,'#5a5684')+C(70,80,24,'#ffe1a0')+P('M20 130L120 55l30 10 80 70z','#4a4258')+P('M150 135l50-55q18-8 40 0l60 58z','#6b5560')+P('M210 75q-20-20 4-32t-2-28q32 8 18 28t4 32z','#f2e4da',' opacity=".8"')+P('M0 128q90-18 180 4t180-6v54H0z','#c9b19a')+R(70,145,44,18,'#2f5141',3)+C(80,165,7,'#1c1c1a')+C(105,165,7,'#1c1c1a')
+};
+const KIND={chan:'cafe',moru:'cafe',rasa:'cafe'};
+let uid=0;
+function pic(id,cls=''){
+ if(PHOTOS[id])return `<img class="art ${cls}" src="${PHOTOS[id]}" alt="Foto ${nm(byId(id))}">`;
+ const g='g'+(++uid);
+ return `<svg class="art ${cls}" viewBox="0 0 360 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustrasi ${nm(byId(id))}">${(SCENE[KIND[id]||id]||SCENE.naik)()}<filter id="${g}"><feTurbulence baseFrequency=".9" numOctaves="2"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .35 0 0 0 .35 0"/></filter><rect width="360" height="180" filter="url(#${g})"/></svg>`;
+}
+
+$('cover').innerHTML=pic('para','hero-art');if(innerWidth<600)$('cover').firstElementChild.setAttribute('viewBox','35 0 200 180');
+const rp=n=>n>=1e6?'Rp'+(n/1e6).toLocaleString('id-ID',{maximumFractionDigits:2})+' jt':'Rp'+Math.round(n/1000)+'rb';
+const range=(a,b)=>a===b?rp(a):rp(a)+' – '+rp(b);
+const inB=i=>S['b_'+i.id]??!i.alt;
+const price=i=>i.noprice||(i.free?'Gratis / bebas':range(i.lo,i.hi));
+const link=(h,t,c='')=>`<a class="btn ${c}" href="${h}" target="_blank" rel="noopener">${t}</a>`;
+const place=i=>i.map||nm(i)+' Malang';
+const dist=id=>G[id]?`${String(G[id][0]).replace('.',',')} km · ±${G[id][1]} mnt dari homestay`:'';
+const routeUrl=i=>i.id==='naik'?'https://share.google/deBbvTfWPLG0KBThH':'https://www.google.com/maps/dir/?api=1&origin='+HOME+'&destination='+encodeURIComponent(place(i));
+const fotoUrl=i=>'https://www.google.com/search?tbm=isch&q='+encodeURIComponent(place(i));
+const pos=id=>id==='home'||id==='naik'?HOME:G[id]?[G[id][2],G[id][3]]:null;
+
+/* ---------- kartu & detail ---------- */
+const card=i=>`<article class="it reveal ${S['d_'+i.id]?'done':''}" data-open="${i.id}" tabindex="0"><div class="ph">${pic(i.id)}<span class="badge">${i.time}${i.alt?' · opsi':''}</span><button class="tick" data-tick="${i.id}" aria-pressed="${!!S['d_'+i.id]}" aria-label="Tandai udah: ${nm(i)}">✓</button></div><div class="body"><h3>${i.name}</h3><div class="meta">${dist(i.id)||'Basecamp &amp; sekitar'}</div><div class="foot"><b>${price(i)}</b><span>Detail →</span></div></div></article>`;
+$('days').innerHTML=DAYS.map((d,n)=>`<div data-day="${n}" hidden><div class="dayhead"><h3>${d.title}</h3><p>${d.sub}</p></div><div class="grid">${d.items.map(card).join('')}</div></div>`).join('');
+function open(id){
+ const i=byId(id);
+ let l=link(routeUrl(i),'Rute','pri')+link(fotoUrl(i),'Foto asli');
+ if(i.tt)l+=link(i.tt,'▶ TikTok');if(i.tt2)l+=link(i.tt2,'▶ TikTok 2');
+ if(i.q)l+=link(T('search?q='+encodeURIComponent(i.q)),'Cari di TikTok');
+ if(pos(i.id))l+=`<button class="btn" data-see="${i.id}">Lihat di peta</button><button class="btn" data-here="${i.id}">Kita di sini</button>`;
+ if(!i.free)l+=`<button class="btn ${inB(i)?'on':''}" data-bud="${i.id}" aria-pressed="${inB(i)}">Masuk budget</button>`;
+ $('dlg').innerHTML=`<button class="x" data-close aria-label="Tutup">✕</button>${pic(i.id)}<div class="in"><div class="meta">${i.time}${dist(i.id)?' · '+dist(i.id):''}</div><h2>${i.name}</h2><p>${i.desc}</p><b>${price(i)}${i.free||i.noprice?'':' /orang'}</b>${i.est?' <small>(perkiraan)</small>':''}${i.tip?`<div class="tip">${i.tip}</div>`:''}<div class="acts">${l}</div></div>`;
+ $('dlg').showModal();
+}
+$('tabs').innerHTML=DAYS.map((d,n)=>`<button class="btn" role="tab" data-t="${n}">${d.tab}</button>`).join('');
+const io='IntersectionObserver'in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);setTimeout(()=>e.target.classList.remove('reveal','in'),700)}}),{threshold:.08}):null;
+document.querySelectorAll('.reveal').forEach(e=>io?io.observe(e):e.classList.remove('reveal'));
+function show(n){document.querySelectorAll('[data-day]').forEach(e=>e.hidden=+e.dataset.day!==n);document.querySelectorAll('[data-t]').forEach(e=>e.setAttribute('aria-selected',+e.dataset.t===n));S.tab=n;save()}
+
+/* ---------- peta ---------- */
+let map,layer,hereMk,watch,lines={};
+const decode=s=>Object.fromEntries(s.split(';').map(p=>{const [k,v]=p.split(':'),n=v.split(',').map(Number),a=[];let y=0,x=0;for(let j=0;j<n.length;j+=2){y+=n[j];x+=n[j+1];a.push([y/1e4,x/1e4])}return [k,a]}));
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function sheet(id){
+ if(id==='home'){$('sheet').innerHTML=`${pic('naik')}<div><h3>Homestay Sakinah</h3><p>Jl. Gondorejo 892, Oro-Oro Ombo, Batu</p>${link('https://share.google/deBbvTfWPLG0KBThH','Buka lokasi','pri')}</div>`;return}
+ const i=byId(id);
+ $('sheet').innerHTML=`${pic(id)}<div><h3>${nm(i)}</h3><p>${dist(id)}</p>${link(routeUrl(i),'Rute','pri')} <button class="btn" data-open="${id}">Detail</button></div>`;
+ Object.entries(lines).forEach(([k,l])=>l.setStyle({color:k===id?'#e4572e':'#0f7a5a',weight:k===id?6:3,opacity:k===id?1:.45}));lines[id]?.bringToFront();
+}
+function drawDay(n){
+ if(!map)return;layer.clearLayers();
+ document.querySelectorAll('[data-m]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.m===String(n)));
+ const items=(n==='all'?all:DAYS[n].items).filter(i=>i.id!=='naik'&&pos(i.id)),pts=[HOME];
+ items.forEach((i,k)=>{const p=pos(i.id);if(i.id!=='bromo')pts.push(p);
+  L.marker(p,{title:nm(i),icon:L.divIcon({className:'',html:`<div class="pin"><b>${k+1}</b></div>`,iconSize:[30,30],iconAnchor:[15,34]})}).on('click',()=>sheet(i.id)).addTo(layer)});
+ map.fitBounds(pts,{paddingTopLeft:[40,70],paddingBottomRight:[40,150],maxZoom:14,animate:false});
+}
+function initMap(){
+ if(!window.L){$('map').textContent='Peta gagal dimuat. Pakai tombol Rute.';return}
+ map=L.map('map',{minZoom:9,maxZoom:18,scrollWheelZoom:false}).setView(HOME,12);
+ map.attributionControl.setPrefix(false);
+ // peta jalan asli; kalau diblokir, garis rute di bawahnya tetap tampil
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+ Object.entries(decode(ROUTE)).forEach(([k,a])=>lines[k]=L.polyline(a,{color:'#0f7a5a',weight:3,opacity:.45,interactive:false}).addTo(map));
+ layer=L.layerGroup().addTo(map);
+ L.marker(HOME,{title:'Homestay',zIndexOffset:900,icon:L.divIcon({className:'',html:'<div class="pin home"><b>⌂</b></div>',iconSize:[38,38],iconAnchor:[19,44]})}).on('click',()=>sheet('home')).addTo(map);
+ hereMk=L.marker(pos(S.here||'home')||HOME,{title:'Posisi kita',interactive:false,zIndexOffset:1000,icon:L.divIcon({className:'',html:'<div class="here"></div>',iconSize:[18,18]})}).addTo(map);
+ sheet('home');
+}
+function stopGps(){if(watch!=null)navigator.geolocation.clearWatch(watch);watch=null;$('gps').classList.remove('on')}
+$('gps').onclick=()=>{
+ if(watch!=null){stopGps();$('gps').textContent='◎ Lokasi gw';return}
+ const fail=()=>{stopGps();$('gps').textContent='GPS gak bisa di sini'};
+ if(!navigator.geolocation||!map)return fail();
+ let first=true;$('gps').textContent='Nyari…';
+ watch=navigator.geolocation.watchPosition(p=>{const c=[p.coords.latitude,p.coords.longitude];hereMk.setLatLng(c);$('gps').textContent='● Live';$('gps').classList.add('on');if(first){first=false;map.setView(c,15)}},fail,{enableHighAccuracy:true,timeout:15000});
+};
+$('mchips').innerHTML=DAYS.map((d,n)=>`<button class="btn" data-m="${n}">${d.tab}</button>`).join('')+'<button class="btn" data-m="all">Semua</button>';
+const start0=Date.parse('2026-12-31T00:00:00+07:00'),today=Math.floor((Date.now()-start0)/864e5);
+const start=today>=0&&today<4?today:S.tab??0;
+initMap();drawDay(start);show(start);
+function tick(){const d=start0-Date.now();if(d<=0){$('cd').innerHTML=today<4?`<span class="pill">Hari ke-${today+1}, gas!</span>`:'';return}
+ $('cd').innerHTML=[[d/864e5,'hari'],[d/36e5%24,'jam'],[d/6e4%60,'menit'],[d/1e3%60,'detik']].map(([v,t])=>`<div><b>${Math.floor(v)}</b><small>${t}</small></div>`).join('')}
+tick();setInterval(tick,1000);
+addEventListener('scroll',()=>$('nav').classList.toggle('solid',scrollY>80),{passive:true});
+
+/* ---------- ceklis, budget ---------- */
+const lists=(id,arr)=>$(id).innerHTML=arr.map((t,n)=>`<label><input type="checkbox" data-d="${id+n}" ${S['d_'+id+n]?'checked':''}><span>${t}</span></label>`).join('');
+lists('prep',PREP);lists('pack',PACK);
+function calc(){
+ const main=all.filter(i=>!i.alt),done=main.filter(i=>S['d_'+i.id]).length;
+ $('prog').textContent=`${done} dari ${main.length} agenda utama beres.`;$('bari').style.width=done/main.length*100+'%';
+ const pax=Math.max(1,+$('pax').value||1),h=(+$('hotel').value||0)*3,t=(+$('trans').value||0)*4;
+ let lo=0,hi=0;all.filter(i=>!i.free&&inB(i)).forEach(i=>{lo+=i.lo*pax;hi+=i.hi*pax});
+ $('bAct').textContent=range(lo,hi);$('bHot').textContent=rp(h);$('bTr').textContent=rp(t);
+ $('bTot').textContent=range(lo+h+t,hi+h+t);$('bSafe').textContent=range((lo+h+t)*1.15,(hi+h+t)*1.15);
+}
+['pax','hotel','trans'].forEach(k=>{if(S[k]!=null)$(k).value=S[k];$(k).addEventListener('input',()=>{S[k]=$(k).value;save();calc()})});
+document.addEventListener('change',e=>{const {d}=e.target.dataset;if(d){S['d_'+d]=e.target.checked;save()}});
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.it'))open(e.target.dataset.open)});
+let armed=false;
+document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let x;
+ if(x=q('[data-tick]')){const id=x.dataset.tick,v=!S['d_'+id];S['d_'+id]=v;x.setAttribute('aria-pressed',v);x.closest('.it').classList.toggle('done',v);save();calc()}
+ else if(q('[data-close]'))$('dlg').close();
+ else if(x=q('[data-bud]')){const i=byId(x.dataset.bud),v=!inB(i);S['b_'+i.id]=v;x.classList.toggle('on',v);x.setAttribute('aria-pressed',v);save();calc()}
+ else if(x=q('[data-see]')){const id=x.dataset.see;if(!map)return;$('dlg').close();drawDay(DAYS.findIndex(d=>d.items.some(i=>i.id===id)));sheet(id);map.setView(pos(id),14,{animate:false});$('peta').scrollIntoView()}
+ else if(x=q('[data-here]')){stopGps();$('gps').textContent='◎ Lokasi gw';S.here=x.dataset.here;save();hereMk?.setLatLng(pos(S.here));x.textContent='✓ Kita di sini'}
+ else if(x=q('[data-open]'))open(x.dataset.open);
+ else if(x=q('[data-t]'))show(+x.dataset.t);
+ else if(x=q('[data-m]'))drawDay(x.dataset.m==='all'?'all':+x.dataset.m);
+ else if(x=q('[data-p]')){const a=PICK[x.dataset.p],o=$('pickout');o.textContent=a[Math.random()*a.length|0];o.classList.remove('pop');void o.offsetWidth;o.classList.add('pop')}
+ else if(x=q('#reset')){if(!armed){armed=true;x.textContent='Pencet sekali lagi buat reset';setTimeout(()=>{armed=false;x.textContent='Reset semua ceklis'},3000);return}
+  try{localStorage.removeItem(KEY)}catch(e){}location.reload?.();S={};armed=false;
+  document.querySelectorAll('input[data-d]').forEach(c=>c.checked=false);document.querySelectorAll('[data-tick]').forEach(c=>c.setAttribute('aria-pressed',false));
+  document.querySelectorAll('.it').forEach(c=>c.classList.remove('done'));$('pax').value=2;$('hotel').value=400000;$('trans').value=500000;x.textContent='Reset semua ceklis';calc()}
+});
+calc();
+</script>
+</body>
+</html>
