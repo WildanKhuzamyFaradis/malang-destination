@@ -4,145 +4,183 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Malang Anti Bingung</title>
-<meta name="claude:search" content="Website trip Malang dan Batu dalam bahasa Indonesia: rundown harian berbentuk kartu bergambar, peta yang bisa digeser dengan penginapan dan tempat tujuan, ceklis, hitung budget, link TikTok dan rute. Tampilan seperti situs travel.">
+<meta name="theme-color" content="#24343a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Malang">
+<title>Malang, 31 Des – 3 Jan</title>
+<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
 <style>
-:root{--bg:#f7f7f5;--card:#fff;--ink:#14201b;--mut:#65716b;--line:#e6e8e4;--acc:#0f7a5a;--acc2:#ff6a3d;--land:#e8ece4;--road:#fff;--casing:#b9c0b4;--rust:#e4572e;--sh:0 1px 2px #0000000d,0 10px 30px #00000012;color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1311;--card:#171e1b;--ink:#eef3f0;--mut:#93a29a;--line:#27312c;--acc:#3ecf9d;--land:#1b221e;--road:#59645d;--casing:#0b0f0d;--sh:0 10px 30px #0006;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#0e1311;--card:#171e1b;--ink:#eef3f0;--mut:#93a29a;--line:#27312c;--acc:#3ecf9d;--land:#1b221e;--road:#59645d;--casing:#0b0f0d;--sh:0 10px 30px #0006;color-scheme:dark}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.025em;font-weight:800}
-a{color:var(--acc);text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 20px;border-radius:99px;font-weight:700;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);transition:transform .2s,box-shadow .2s,background .2s}
-.btn:hover{transform:translateY(-2px);box-shadow:var(--sh)}.btn:active{transform:scale(.95)}
-.btn.pri{background:var(--acc2);border-color:var(--acc2);color:#fff}.btn.on{background:var(--acc);border-color:var(--acc);color:#fff}
-.hero{position:relative;height:92svh;min-height:540px;max-height:860px;overflow:hidden;color:#fff;display:flex;align-items:flex-end}
-.hero .art{position:absolute;inset:-4% 0 0;width:100%;height:108%;aspect-ratio:auto;will-change:transform;animation:zoom 18s ease-in-out infinite alternate}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#0006,#0000 25%,#0000 45%,#000d)}
-.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:34px}
-.hero h1{font-size:clamp(44px,11vw,88px);margin:10px 0}.hero p{margin:0 0 18px;opacity:.85;max-width:420px}
-.pill{display:inline-block;padding:6px 13px;border-radius:99px;background:#ffffff26;backdrop-filter:blur(8px);font-size:12px;font-weight:700}
-.cd{display:flex;gap:8px;margin:0 0 20px}.cd div{background:#ffffff1f;backdrop-filter:blur(10px);border:1px solid #ffffff30;border-radius:14px;padding:8px 0;width:68px;text-align:center}
-.cd b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.cd small{font-size:11px;opacity:.8}
-@keyframes zoom{to{transform:scale(1.12)}}
-section.sec{padding:54px 0 0}.sec h2{font-size:clamp(28px,6vw,40px)}.sec>.wrap>p{color:var(--mut);margin:8px 0 18px}
-.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 0}.chips .btn{flex:none;padding:9px 17px}
-.chips [aria-selected=true],.chips [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:14px 0}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .6s}
-.tabs{position:sticky;top:60px;z-index:600;background:var(--bg);padding:8px 0}
-.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));margin-top:16px}
-[data-day][hidden]{display:none}.dayhead p{color:var(--mut);margin:4px 0 0}
-.it{background:var(--card);border-radius:22px;overflow:hidden;box-shadow:var(--sh);cursor:pointer;transition:transform .35s,box-shadow .35s,opacity .6s;position:relative}
-.it:hover{transform:translateY(-6px)}.it:active{transform:scale(.97)}
-.ph{position:relative;overflow:hidden}.art{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;transition:transform .7s}
-.it:hover .art{transform:scale(1.08)}
-.badge{position:absolute;left:12px;top:12px;background:#fffffff0;color:#14201b;border-radius:99px;padding:4px 11px;font-size:12px;font-weight:800}
-.tick{position:absolute;right:12px;top:10px;width:36px;height:36px;border-radius:50%;background:#00000066;color:#fff;font-weight:800;backdrop-filter:blur(6px);transition:.25s}
-.tick[aria-pressed=true]{background:var(--acc);transform:scale(1.1)}
-.it.done .art{filter:grayscale(1);opacity:.6}
-.body{padding:14px 16px 16px}.body h3{font-size:19px}.meta{color:var(--mut);font-size:13px;margin:5px 0 10px}
-.foot{display:flex;justify-content:space-between;align-items:center;gap:8px}.foot b{font-size:14px}.foot span{color:var(--acc);font-weight:700;font-size:13px;white-space:nowrap}
-.reveal{opacity:0;transform:translateY(28px)}.reveal.in{opacity:1;transform:none;transition:opacity .6s,transform .6s}
-dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:min(560px,100%);max-width:100%;max-height:90svh;border-radius:26px;overflow:auto;box-shadow:0 30px 80px #0008}
-dialog[open]{animation:up .38s cubic-bezier(.2,.8,.2,1)}dialog::backdrop{background:#000a;backdrop-filter:blur(4px)}
-@media(max-width:600px){dialog{margin:auto 0 0;border-radius:26px 26px 0 0}}
-@keyframes up{from{transform:translateY(60px);opacity:0}}
-dialog .in{padding:18px 20px 26px}dialog p{color:var(--mut)}
-.x{position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:50%;background:#000a;color:#fff;z-index:2}
-.tip{background:color-mix(in srgb,var(--acc2) 12%,transparent);border-radius:14px;padding:12px 14px;margin:12px 0;font-size:14px}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.mapbox{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--sh);margin-top:10px}
-#map{height:70svh;min-height:440px;background:var(--land);z-index:0;font:inherit}
-#gps{position:absolute;right:12px;top:12px;z-index:500;box-shadow:var(--sh)}
-.sheet{position:absolute;left:10px;right:10px;bottom:22px;z-index:500;background:var(--card);border-radius:18px;box-shadow:0 10px 30px #0004;display:flex;gap:12px;padding:10px;align-items:center}
-.sheet .art{width:84px;height:84px;flex:none;aspect-ratio:1;border-radius:12px}.sheet h3{font-size:15px}.sheet p{margin:2px 0 6px;font-size:12px;color:var(--mut)}.sheet .btn{padding:6px 13px;font-size:12px}
-.pin{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--acc);border:2px solid #fff;box-shadow:0 3px 8px #0006;color:#fff;font-weight:800;font-size:12px}
-.pin b{transform:rotate(45deg)}.pin.home{background:var(--acc2);width:38px;height:38px}
-.here{width:18px;height:18px;border-radius:50%;background:#1a73e8;border:3px solid #fff;animation:pulse 1.8s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 #1a73e899}100%{box-shadow:0 0 0 20px #1a73e800}}
-.area{font-weight:700;font-size:11px;letter-spacing:.1em;color:var(--mut);white-space:nowrap}
-.cols{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
-.box{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:18px}.box h3{font-size:18px;margin-bottom:8px}
-.row{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:10px 0}
-.row input{width:130px;font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);text-align:right}
-.total{background:var(--ink);color:var(--bg);border-radius:16px;padding:14px 16px;font-weight:800;font-size:18px}
-.box small{color:var(--mut)}
-.ck label{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}.ck label:last-child{border:0}
-.ck input{width:20px;height:20px;flex:none;accent-color:var(--acc)}.ck input:checked+span{text-decoration:line-through;color:var(--mut)}
-#pickout{font-size:22px;font-weight:800;margin-top:14px;min-height:34px}#pickout.pop{animation:up .35s}
-footer{margin-top:60px;padding:30px 0 40px;border-top:1px solid var(--line);color:var(--mut);font-size:12px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+:root{--ink:#fff;--mut:#ffffffb8;--hair:#ffffff24;--glass:#1a282d6b;--glass2:#1c292ed9;--fill:#ffffff24;--blue:#0a7aff;--green:#30c75a;--col:640px;--dock:calc(84px + env(safe-area-inset-bottom));color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{background:#24343a}
+body{margin:0;color:var(--ink);font:400 16px/1.4 -apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer;text-align:inherit}a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid #7cc0ff;outline-offset:2px}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+img{display:block;object-fit:cover;background:#ffffff14}
 
-/* ===== liquid glass ===== */
-.chips{padding:8px 4px 16px;margin:0 -4px -8px}
-:root{--glass:#ffffff8c;--glass2:#ffffffc7;--rim:#ffffffb3;--card:#ffffffa8;--line:#ffffff99;--sh:0 8px 32px #1b2a4a22;--acc:#0a66d8;--acc2:#ff5e3a;--bg:#eaf0fb}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--glass:#1c223280;--glass2:#1a2030cc;--rim:#ffffff26;--card:#1c2233a6;--line:#ffffff1f;--sh:0 10px 34px #0007;--acc:#64a8ff;--bg:#0a0d16}}
-:root[data-theme=dark]{--glass:#1c223280;--glass2:#1a2030cc;--rim:#ffffff26;--card:#1c2233a6;--line:#ffffff1f;--sh:0 10px 34px #0007;--acc:#64a8ff;--bg:#0a0d16}
-html{scroll-padding-top:16px}body{font-family:-apple-system,BlinkMacSystemFont,"Plus Jakarta Sans",system-ui,sans-serif;padding-bottom:110px}
-body::before{content:"";position:fixed;inset:-20vmax;z-index:-1;background:radial-gradient(40vmax 40vmax at 25% 25%,#7cc4ff99,#0000 70%),radial-gradient(38vmax 38vmax at 75% 30%,#ffa9c799,#0000 70%),radial-gradient(42vmax 42vmax at 35% 75%,#8ff0c999,#0000 70%),radial-gradient(35vmax 35vmax at 75% 75%,#ffd27d99,#0000 70%);animation:drift 26s ease-in-out infinite alternate}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body::before{opacity:.4}}
-@keyframes drift{to{transform:translate(6vmax,-4vmax) rotate(12deg)}}
-.it,.box,.chips .btn,.btn,.sheet,.tabbar,.glass{border:1px solid var(--line);box-shadow:inset 0 1px 0 var(--rim),var(--sh)}
-.it,.box{background:var(--card);border-radius:28px}
-.btn{background:var(--glass)}.btn.pri{background:linear-gradient(180deg,#ff7a55,#f4472a);color:#fff;border-color:#ffffff55}.btn.on{background:var(--acc);color:#fff}
-.sheet,.tabbar,dialog,.tabs .btn,#gps,.search{-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%)}
-.sheet,dialog{background:var(--glass2)}
-.tabs{background:none;top:8px}.tabs.chips{padding:6px 0}
-.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:1000;display:flex;gap:2px;padding:6px;border-radius:99px;background:var(--glass);width:min(430px,calc(100% - 24px))}
-.tabbar a{flex:1;text-align:center;color:var(--ink);font-size:11px;font-weight:700;padding:7px 0;border-radius:99px;transition:background .3s,transform .2s}
-.tabbar a:active{transform:scale(.92)}.tabbar a.on{background:var(--glass2);color:var(--acc);box-shadow:inset 0 1px 0 var(--rim),0 2px 10px #0002}
-.tabbar svg{display:block;margin:0 auto 2px;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.hero{margin:10px 10px 0;border-radius:36px;height:86svh}
-.search{width:100%;font:inherit;padding:14px 20px;border-radius:99px;border:1px solid var(--line);background:var(--glass);color:var(--ink);box-shadow:inset 0 1px 0 var(--rim),var(--sh);margin-bottom:10px}
-.note{font-size:13px;margin-top:12px;padding:12px 16px;border-radius:18px;background:var(--glass);border:1px solid var(--line)}
-.star{font-weight:700;color:var(--ink)}
-@media (prefers-reduced-transparency:reduce){:root{--glass:#fff;--glass2:#fff;--card:#fff}:root[data-theme=dark]{--glass:#1c2233;--glass2:#1a2030;--card:#1c2233}*{backdrop-filter:none!important}}
+/* wallpaper: foto asli Malang dan Batu, ganti per hari */
+.wall{position:fixed;inset:0;height:100lvh;z-index:-2;background:#2b3d43 center/cover;opacity:0;transition:opacity .7s}.wall.on{opacity:1}
+.shade{position:fixed;inset:0;height:100lvh;z-index:-1;background:linear-gradient(#0b151a59,#0b151a26 22%,#0b151a80 60%,#0b151aa6)}
+
+/* kaca */
+.g{background:var(--glass);-webkit-backdrop-filter:blur(26px) saturate(175%);backdrop-filter:blur(26px) saturate(175%);box-shadow:inset 0 1px .5px #ffffff59,inset 0 0 0 .5px #ffffff2e,inset 0 -1px .5px #ffffff14,0 10px 30px #0003;border-radius:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 18px;border-radius:99px;background:var(--fill);font-weight:600;font-size:15px;transition:transform .15s,background .2s}
+.btn:active,.tile:active{transform:scale(.96)}.btn.pri{background:var(--blue)}.btn.on{background:#fff;color:#17252a}
+.seg{display:flex;padding:4px;border-radius:99px;gap:2px}.seg button{flex:1;min-height:44px;padding:0 6px;border-radius:99px;text-align:center;font-weight:600;font-size:14px;color:var(--mut);white-space:nowrap;transition:background .25s,color .25s}
+.seg [aria-selected=true],.seg [aria-pressed=true]{background:#ffffff38;color:#fff;box-shadow:inset 0 1px .5px #ffffff73,0 2px 8px #0003}
+
+.view{display:none;max-width:var(--col);margin:0 auto;padding:calc(env(safe-area-inset-top) + 22px) 16px calc(var(--dock) + 24px)}
+body[data-v=rencana] #v-rencana,body[data-v=tempat] #v-tempat,body[data-v=siapin] #v-siapin{display:block}
+.view>h1{font-size:34px}.lead{color:#ffffffd9;margin-top:4px;text-shadow:0 1px 8px #0006}
+h1,.dayt{text-shadow:0 1px 14px #0007}
+
+/* rencana */
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}.top h1{font-size:44px;letter-spacing:-.035em}
+.count{text-align:right;text-shadow:0 1px 10px #0007;line-height:1.05;flex:none}.count b{font-size:44px;font-weight:300;letter-spacing:-.04em;display:block}.count span{font-size:14px}
+.days{position:sticky;top:calc(env(safe-area-inset-top) + 8px);z-index:20;--glass:#1b2c33a8}
+.days button{line-height:1.1;padding:5px 2px;min-height:52px}.days small{display:block;font-weight:500;font-size:12px}.days b{font-size:19px;font-weight:600}
+.dayt{margin:22px 4px 14px}.dayt h2{font-size:25px}.dayt p{color:#ffffffd9;margin-top:5px;font-size:15px}
+.panel{padding:4px 14px;margin-bottom:14px}.panel>h3{font-size:17px;padding:14px 2px 6px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;position:relative}.row+.row{border-top:.5px solid var(--hair)}
+.row .go{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.row img{width:66px;height:66px;border-radius:16px;flex:none}
+.row .t{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}.row h3{font-size:16.5px;font-weight:600;letter-spacing:-.01em}.row .s{font-size:14px;color:var(--mut);margin-top:2px}
+.ck{width:44px;height:44px;flex:none;display:grid;place-items:center;margin-right:-8px}.ck i{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 2px #ffffff8c;display:grid;place-items:center;transition:.2s}.ck svg{width:16px;height:16px;stroke-width:3.2;opacity:0;transform:scale(.4);transition:.2s}
+.ck[aria-pressed=true] i{background:var(--green);box-shadow:none}.ck[aria-pressed=true] svg{opacity:1;transform:none}
+.done h3{color:var(--mut)}.done img{opacity:.55}
+.next{display:block;padding:14px 0 16px}.next .pic{display:block;width:100%;position:relative;border-radius:20px;overflow:hidden}.next .pic img{width:100%;height:auto;aspect-ratio:16/10;border-radius:0}
+.next .lab{position:absolute;left:10px;top:10px;padding:5px 12px;font-size:13px;font-weight:600;border-radius:99px}
+.next .line{display:flex;align-items:center;gap:8px;margin-top:12px}.next .line>div{flex:1;min-width:0}.next h3{font-size:20px}.next .acts{display:flex;gap:8px;margin-top:12px}.next .acts .btn{flex:1}
+
+/* tempat */
+.find{display:flex;align-items:center;gap:10px;padding:0 16px;height:50px;border-radius:99px;margin:16px 0 10px}.find input{flex:1;min-width:0;background:none;border:0;outline:0;font-size:17px;height:100%}.find input::placeholder{color:var(--mut)}.find:focus-within{outline:3px solid #7cc0ff}
+.sort{display:flex;justify-content:space-between;align-items:center;margin:14px 4px 10px;font-size:14px;color:#ffffffd9}.sort select{background:none;border:0;font-weight:600;min-height:44px;color:#fff;text-align:right}.sort option{color:#111;background:#fff}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{position:relative;display:block;border-radius:24px;overflow:hidden;aspect-ratio:3/4;width:100%;transition:transform .15s;box-shadow:0 8px 24px #0003}.tile img{position:absolute;inset:0;width:100%;height:100%}
+.tile::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px .5px #ffffff73,inset 0 0 0 .5px #ffffff33;pointer-events:none}
+.cap{position:absolute;inset:auto 0 0;padding:44px 13px 13px;background:linear-gradient(#0a141800,#0a1418b3 45%,#0a1418e6)}.cap h3{font-size:16px;font-weight:600;letter-spacing:-.01em}.cap p{font-size:13px;color:#ffffffd1;margin-top:3px}
+.tag{position:absolute;right:9px;top:9px;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:600;background:var(--green);color:#04240e}
+.dice{padding:14px;margin-top:10px}.dice h3{font-size:17px}.dice p{font-size:14px;color:var(--mut);margin:2px 0 12px}.dice div{display:flex;gap:8px}.dice .btn{flex:1;padding:0 8px}
+.none{grid-column:1/-1;padding:24px;text-align:center}
+
+/* peta */
+#v-peta{position:fixed;inset:0;visibility:hidden;z-index:1}body[data-v=peta] #v-peta{visibility:visible}
+#map{position:absolute;inset:0;background:#dfe6df;font:inherit}.leaflet-tile-pane{filter:saturate(.8) contrast(.96) brightness(1.03)}
+.leaflet-container .leaflet-control-attribution{font-size:10px;background:#ffffffb8;color:#333}.leaflet-control-attribution a{color:#234}
+.leaflet-bottom.leaflet-right{bottom:calc(var(--dock) + 128px)}
+.mtop{position:absolute;z-index:500;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 12px);display:flex;gap:8px;max-width:560px}.mtop .seg{flex:1;min-width:0}.mtop .seg,.gps,.mc{--glass:#17252bcc}
+.gps{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none}.gps.on{background:var(--blue)}
+.msg{position:absolute;z-index:500;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 76px);padding:9px 16px;font-size:14px;border-radius:99px;white-space:nowrap}
+.cards{position:absolute;z-index:500;left:0;right:0;bottom:var(--dock);display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 24px 14px;scrollbar-width:none}.cards::-webkit-scrollbar{display:none}
+.mc{flex:0 0 min(320px,calc(100vw - 60px));scroll-snap-align:center;display:flex;gap:12px;align-items:center;padding:10px;border-radius:24px}.mc img{width:78px;height:78px;border-radius:16px;flex:none}.mc h3{font-size:16px;font-weight:600;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}.mc p{font-size:13px;color:var(--mut);margin:1px 0 7px}.mc>div{min-width:0;flex:1}.mc .btn{min-height:36px;padding:0 14px;font-size:14px}
+.pin{width:44px;height:44px;border-radius:50%;border:3px solid #fff;background:#3b525a center/cover;box-shadow:0 3px 10px #0006;position:relative;transition:transform .2s}.pin b{position:absolute;right:-7px;top:-7px;min-width:20px;height:20px;border-radius:99px;background:#17252a;color:#fff;font:700 12px/20px -apple-system,"Inter",sans-serif;text-align:center}
+.pin.sel{transform:scale(1.28);border-color:var(--blue)}.pin.home{background:var(--blue);display:grid;place-items:center;color:#fff}
+.here{width:20px;height:20px;border-radius:50%;background:#0a7aff;border:3px solid #fff;box-shadow:0 0 0 9px #0a7aff33,0 2px 6px #0005}
+
+/* siapin */
+.view .seg.two{margin:16px 0 14px}
+.f{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:6px 2px}.f+.f,.f+details,details+.f{border-top:.5px solid var(--hair)}.f b{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}.f input[type=text]{width:128px;height:40px;border:0;border-radius:12px;background:var(--fill);padding:0 12px;text-align:right;font-variant-numeric:tabular-nums}
+.step{display:flex;align-items:center;gap:4px;background:var(--fill);border-radius:99px}.step button{width:44px;height:44px;display:grid;place-items:center}.step output{min-width:22px;text-align:center;font-weight:600}
+.sum{padding:18px 16px}.sum span{color:var(--mut);font-size:15px}.sum strong{display:block;font-size:31px;letter-spacing:-.03em;line-height:1.15;margin:2px 0 4px}
+summary{min-height:54px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:0 2px;list-style:none}summary::-webkit-details-marker{display:none}details[open] summary svg{transform:rotate(90deg)}summary svg{width:18px}
+.sw{appearance:none;width:52px;height:31px;border-radius:99px;background:#ffffff38;position:relative;flex:none;margin:0;cursor:pointer;transition:background .2s}.sw::after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px #0004;transition:transform .2s}.sw:checked{background:var(--green)}.sw:checked::after{transform:translateX(21px)}
+.todo{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 2px;cursor:pointer}.todo+.todo{border-top:.5px solid var(--hair)}.todo input{appearance:none;width:26px;height:26px;margin:0;border-radius:50%;box-shadow:inset 0 0 0 2px #ffffff8c;flex:none;background:center/16px no-repeat;cursor:pointer}.todo input:checked{box-shadow:none;background-color:var(--green);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}.todo input:checked+span{color:var(--mut);text-decoration:line-through}
+.note{padding:14px 16px;font-size:15px;margin-bottom:14px}.note p+p{margin-top:10px}.note a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.fine{font-size:12.5px;color:#ffffffc4;line-height:1.5;margin:18px 4px;text-shadow:0 1px 6px #0006}.fine a{text-decoration:underline}
+
+/* dock */
+.dock{position:fixed;z-index:900;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(400px,calc(100% - 32px));display:flex;padding:5px;border-radius:99px;--glass:#17252bbf}
+.dock button{flex:1;display:grid;justify-items:center;gap:2px;padding:8px 0 7px;border-radius:99px;font-size:11.5px;font-weight:600;color:#ffffffd9;transition:background .25s}.dock [aria-current=page]{background:#ffffff33;color:#fff;box-shadow:inset 0 1px .5px #ffffff73}
+
+/* detail */
+dialog{border:0;padding:0;margin:auto auto 0;width:min(560px,100%);max-width:100%;max-height:93svh;color:var(--ink);background:var(--glass2);border-radius:34px 34px 0 0;overflow:auto;overscroll-behavior:contain;-webkit-backdrop-filter:blur(40px) saturate(180%);backdrop-filter:blur(40px) saturate(180%);box-shadow:inset 0 1px .5px #ffffff59,0 -10px 50px #0006}
+dialog[open]{animation:up .36s cubic-bezier(.22,.9,.3,1)}@keyframes up{from{transform:translateY(100%)}}dialog::backdrop{background:#0006}
+.med{position:relative}.med img{width:100%;height:auto;aspect-ratio:16/11}.med iframe{display:block;width:100%;height:min(68svh,640px);border:0;background:#000}
+.grab{position:absolute;z-index:3;left:0;right:0;top:0;height:26px;display:grid;place-items:center;touch-action:none}.grab::after{content:"";width:38px;height:5px;border-radius:9px;background:#ffffffb8;box-shadow:0 0 4px #0006}
+.x{position:absolute;z-index:4;right:12px;top:12px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}.x svg{width:18px;stroke-width:2.6}
+.src{position:absolute;left:12px;bottom:12px;padding:5px 11px;font-size:12.5px;border-radius:99px}
+.in{padding:18px 18px calc(26px + env(safe-area-inset-bottom))}.in h2{font-size:26px}.in>p{color:#ffffffd1;margin-top:6px}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px;margin:16px 0}.quick>*{display:grid;justify-items:center;gap:5px;padding:11px 4px 9px;border-radius:18px;background:var(--fill);font-size:13px;font-weight:600;transition:transform .15s}.quick>*:active{transform:scale(.95)}.quick .pri{background:var(--blue)}
+.facts{background:#ffffff14;border-radius:20px;padding:2px 14px;margin-bottom:12px}.facts .f{min-height:46px}.facts .f span{color:var(--mut);flex:none}
+.tip{background:#ffd60a24;border-radius:20px;padding:12px 14px;margin-bottom:12px;font-size:15px}.tip b{display:block;color:#ffe066;font-size:14px}
+.in h3{font-size:17px;margin:18px 2px 8px}.pickday{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.pickday .btn{padding:0 4px;font-size:14px}
+.vid{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:4px 0}.vid+.vid{border-top:.5px solid var(--hair)}.vid i{width:34px;height:34px;border-radius:50%;background:#fff;color:#17252a;display:grid;place-items:center;flex:none}.vid i svg{width:15px;height:15px;fill:currentColor;stroke:none}.vid span{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis}.vid small{color:var(--mut);font-weight:400;font-size:13px}
+
+@media(max-width:350px){.tiles{grid-template-columns:1fr}.tile{aspect-ratio:4/3}}
+@media(min-width:620px){dialog{margin:auto;border-radius:34px}@keyframes up{from{transform:translateY(50px);opacity:0}}}
+/* layar lebar: rencana di kiri, peta selalu kelihatan di kanan */
+@media(min-width:1000px){:root{--dock:16px;--col:520px}.view{margin:0;width:520px;padding-bottom:120px}#v-peta{visibility:visible;left:520px;box-shadow:-10px 0 40px #0005}.wall,.shade{right:auto;width:520px}.dock{left:260px;width:340px}.dock [data-v=peta]{display:none}.mc{flex-basis:320px}.cards{padding-inline:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-transparency:reduce){.g,dialog{background:#22333a!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
 </style>
 </head>
-<body>
-<nav class="tabbar" aria-label="Menu"><a href="#rundown"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Rundown</a><a href="#jelajah"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M21 21l-5-5"/></svg>Jelajah</a><a href="#peta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg>Peta</a><a href="#budget"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v12H3zM3 10h18M16 15h2"/></svg>Budget</a><a href="#ceklis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Ceklis</a></nav>
-<header class="hero"><div id="cover"></div><div class="wrap">
-<span class="pill">31 Des 2026 – 3 Jan 2027 · Batu &amp; Malang</span>
-<h1>Empat hari,<br>anti bingung.</h1>
-<p>Semua tempat, rute, harga, dan ceklis. Basecamp: Homestay Sakinah, Oro-Oro Ombo.</p>
-<div class="cd" id="cd"></div>
-<a class="btn pri" href="#rundown">Lihat rundown</a> <a class="btn" href="#peta">Buka peta</a>
-</div></header>
+<body data-v="rencana">
+<div class="wall"></div><div class="wall"></div><div class="shade"></div>
 
-<section class="sec" id="rundown"><div class="wrap"><h2>Rundown</h2><p id="prog"></p><div class="bar"><i id="bari"></i></div><div class="note"><b>Info libur:</b> grup Jatim Park (JTP 1, 2, 3, Museum Angkut dkk) lagi high season 21 Des – 3 Jan, jadi tarif weekend berlaku tiap hari.</div></div>
-<div class="wrap"><div class="tabs chips" id="tabs" role="tablist"></div><div id="days"></div></div></section>
+<main>
+<section class="view" id="v-rencana">
+ <div class="top"><div><h1>Malang</h1><p class="lead">31 Des – 3 Jan, nginep di Batu</p></div><div class="count" id="count"></div></div>
+ <div class="seg g days" id="days" role="tablist" aria-label="Pilih hari"></div>
+ <div id="plan"></div>
+</section>
 
-<section class="sec" id="jelajah"><div class="wrap"><h2>Jelajah</h2><p>Pilihan tambahan. Buka kartunya, terus masukin ke hari yang lu mau.</p>
-<input class="search" id="q" type="search" placeholder="Cari tempat…" aria-label="Cari tempat">
-<div class="chips" id="cats"></div><div class="chips" id="sorts"></div><div class="grid" id="explore"></div></div></section>
+<section class="view" id="v-tempat">
+ <h1>Tempat</h1><p class="lead">Cari yang cocok, terus masukin ke rencana.</p>
+ <label class="find g"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Cari nama tempat" aria-label="Cari nama tempat"></label>
+ <div class="seg g" id="cats" aria-label="Jenis tempat"></div>
+ <div class="dice g" id="dice"><h3>Dia bilang “terserah”?</h3><p>Pencet satu, langsung dipilihin.</p><div><button class="btn" data-dice="makan">Makan</button><button class="btn" data-dice="cafe">Cafe</button><button class="btn" data-dice="hujan">Lagi hujan</button></div></div>
+ <div class="sort"><span id="n"></span><select id="sort" aria-label="Urutkan"><option value="dekat">Paling dekat</option><option value="rating">Rating tertinggi</option><option value="murah">Paling murah</option></select></div>
+ <div class="tiles" id="tiles"></div>
+</section>
 
-<section class="sec" id="peta"><div class="wrap"><h2>Peta kita</h2><p>Oranye itu penginapan, biru itu posisi kita. Geser, cubit, pencet pinnya.</p>
-<div class="chips" id="mchips"></div>
-<div class="mapbox"><div id="map" role="application" aria-label="Peta yang bisa digeser"></div><button class="btn" id="gps">◎ Lokasi gw</button><div class="sheet" id="sheet" aria-live="polite"></div></div></div></section>
+<section class="view" id="v-siapin">
+ <h1>Siapin</h1><p class="lead">Duit dan barang, sebelum berangkat.</p>
+ <div class="seg g two" role="tablist"><button role="tab" data-s="budget">Budget</button><button role="tab" data-s="ceklis">Ceklis</button></div>
+ <div id="s-budget">
+  <div class="g sum panel"><span id="bWho"></span><strong id="bTot"></strong><span id="bSafe"></span></div>
+  <div class="g panel">
+   <div class="f"><span>Jumlah orang</span><div class="step"><button data-pax="-1" aria-label="Kurangi orang"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><output id="pax">2</output><button data-pax="1" aria-label="Tambah orang"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button></div></div>
+   <div class="f"><label for="hotel">Homestay per malam</label><input id="hotel" type="text" inputmode="numeric"></div>
+   <div class="f"><label for="trans">Transport per hari</label><input id="trans" type="text" inputmode="numeric"></div>
+  </div>
+  <div class="g panel">
+   <div class="f"><span>Homestay 3 malam</span><b id="bHot"></b></div>
+   <div class="f"><span>Transport 4 hari</span><b id="bTr"></b></div>
+   <details><summary><span>Tiket dan makan</span><b id="bAct" style="margin-left:auto;margin-right:6px;font-weight:600"></b><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></summary><div id="bList"></div></details>
+  </div>
+  <p class="fine">Belum termasuk tiket pergi-pulang ke Malang. Harga homestay dari listing Facebook yang mungkin udah lama, dan transport itu tebakan, jadi ganti sama angka asli lu.</p>
+ </div>
+ <div id="s-ceklis">
+  <div class="g note"><p>Chat homestay di <a href="tel:+6285100175475">0851-0017-5475</a> buat mastiin tanggal dan harga tahun baru.</p><p>Tahun lalu jalan sekitar Alun-Alun Batu ditutup dari jam 17.00 pas 31 Des, dan Pemkot Malang sama Batu gak bikin acara tahun baru.</p><p>Grup Jatim Park dan Museum Angkut lagi pakai tarif liburan sampai 3 Jan.</p></div>
+  <div class="g panel"><h3>Sebelum jalan</h3><div id="prep"></div></div>
+  <div class="g panel"><h3>Isi tas</h3><div id="pack"></div></div>
+  <button class="btn" id="reset">Kosongin semua ceklis</button>
+ </div>
+ <p class="fine" id="credit"></p>
+</section>
 
-<section class="sec"><div class="wrap"><div class="box"><h3>Dia bilang “terserah”</h3><div class="acts"><button class="btn" data-p="makan">Pilihin makan</button><button class="btn" data-p="cafe">Pilihin cafe</button><button class="btn" data-p="hujan">Lagi hujan</button></div><div id="pickout" aria-live="polite"></div></div></div></section>
+<section id="v-peta" aria-label="Peta">
+ <div id="map"></div>
+ <div class="mtop"><div class="seg g" id="mdays"></div><button class="gps g" id="gps" aria-label="Tunjukin lokasi gw"><svg class="i" viewBox="0 0 24 24"><path d="M20 4L4 11l7 2 2 7z"/></svg></button></div>
+ <div class="msg g" id="msg" role="status" hidden></div>
+ <div class="cards" id="cards"></div>
+</section>
+</main>
 
-<section class="sec" id="budget"><div class="wrap"><h2>Budget</h2><p>Ubah angkanya, totalnya ikut.</p><div class="box">
-<div class="row"><label for="pax">Jumlah orang</label><input id="pax" type="number" inputmode="numeric" min="1" value="2"></div>
-<div class="row"><label for="hotel">Homestay per malam</label><input id="hotel" type="number" inputmode="numeric" min="0" step="50000" value="400000"></div>
-<div class="row"><label for="trans">Transport per hari</label><input id="trans" type="number" inputmode="numeric" min="0" step="50000" value="500000"></div>
-<div class="row"><span>Tiket + makan yang masuk budget</span><b id="bAct"></b></div>
-<div class="row"><span>Homestay 3 malam</span><b id="bHot"></b></div>
-<div class="row"><span>Transport 4 hari</span><b id="bTr"></b></div>
-<div class="row total"><span>Total</span><span id="bTot"></span></div>
-<div class="row"><span>+ cadangan 15%</span><b id="bSafe"></b></div>
-<small>Tanpa tiket PP. Harga homestay dari listing Facebook (bisa harga lama), transport tebakan.</small></div></div></section>
+<nav class="dock g" aria-label="Menu">
+<button data-v="rencana"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Rencana</button>
+<button data-v="tempat"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Tempat</button>
+<button data-v="peta"><svg class="i" viewBox="0 0 24 24"><path d="M9 4L3 6.5V20l6-2.500 6 2.500 6-2.500V4l-6 2.500zM9 4v13.500M15 6.500V20"/></svg>Peta</button>
+<button data-v="siapin"><svg class="i" viewBox="0 0 24 24"><path d="M4 6.500l1.500 1.500L8 5M4 13l1.500 1.500L8 11.500M4 19.500L5.500 21 8 18M12 6.500h8M12 13h8M12 19.500h8"/></svg>Siapin</button>
+</nav>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
 
-<section class="sec" id="ceklis"><div class="wrap"><h2>Sebelum jalan</h2>
-<p>Chat homestay <a href="tel:+6285100175475">0851-0017-5475</a> buat konfirmasi tanggal dan harga Nataru. Pemkot Malang dan Batu gak bikin acara tahun baru. Jalan sekitar Alun-alun Batu tahun lalu ditutup dari 17.00 pas 31 Des. Musim hujan, bawa jas hujan.</p>
-<div class="cols"><div class="box ck"><h3>Persiapan</h3><div id="prep"></div></div><div class="box ck"><h3>Isi tas</h3><div id="pack"></div></div></div></div></section>
-
-<footer><div class="wrap">Gambar di situs ini ilustrasi, bukan foto tempatnya. Harga dicek 28 Des 2026 dari pihak ketiga, cek lagi sebelum bayar. Video TikTok dipilih dari judul dan caption. Lokasi, rating, dan jam buka dari Google (jam libur bisa beda); harga bertanda perkiraan adalah tebakan kisaran per orang; jalur, jarak, waktu dari OSRM (© OpenStreetMap contributors), tanpa macet.<br><br><button class="btn" id="reset">Reset semua ceklis</button></div></footer>
-<dialog id="dlg" aria-label="Detail tempat"></dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 const T=u=>'https://www.tiktok.com/'+u;
@@ -182,55 +220,16 @@ I('bromo','00.00','Open trip Bromo sunrise dari Malang','Jeep + transport. Tiket
 
 const PREP=['Konfirmasi Homestay Sakinah (31, 1, 2 malam) + harga Nataru','Amankan tiket PP ke Malang','Booking mobil/motor atau sopir','Beli tiket Jatim Park & Museum Angkut online','Tentuin acara malam tahun baru (BNS / hotel) + reservasi','Tanya dia: mau Bromo atau enggak, ada alergi/pantangan apa','Simpan offline: alamat hotel & screenshot tiket'];
 const PACK=['Jaket (dan satu cadangan buat dia)','Jas hujan / payung lipat','Sepatu yang enak buat jalan','Powerbank + charger','Obat pribadi, tolak angin, antimo','Uang cash (parkir, jajan)','KTP & SIM','Kantong plastik buat baju basah'];
-const PICK={makan:['Bakso President','Rawon Nguling','Puthu Lanang (±Rp15rb, jajanan sore)','Pos Ketan Legenda','Toko Oen','Orem-orem khas Malang','Cwie mie Malang'],cafe:['Chanten (view 360°)','Moruyard (perbukitan)','Rasa Maya (pegunungan)','Burning Bar (alam, simpel)','Rockhills Batu (±Rp25–75rb)','Omah Kitir (±Rp20–75rb)'],hujan:['Museum Angkut (sebagian indoor)','Jatim Park 3 Dino Mall','Lippo Plaza Batu','Matos / MOG','Balik hotel, pesen makan, nonton. Ini juga date.']};
-
 
 const ROUTE="bakso:-78937,1125362,3,25,10,1,1,91,8,6,-60,80,-33,20,-21,39,-21,67,-1,51,-13,37,-36,22,-26,39,-53,53,-20,42,-65,82,25,14,-44,39,-60,79,-34,59,-18,40,27,16,-25,49,5,25,-4,22,-25,62,-60,-21,-102,-23,-2,7,-43,-15;kayu:-78937,1125362,3,25,10,1,1,91,8,6,-60,80,-33,20,-21,39,-21,67,-1,51,-13,37,-36,22,-26,39,-52,51,-21,44,-55,72,-23,21,-45,-1,-109,76,-51,-15,-33,2,-28,16,-23,21,7,29,-56,80,-7,24,-46,28,-58,-3,-18,12,-19,-3,-6,52,-7,-2,-16,-31,-11,-5,14,-13;jtp3:-78937,1125362,2,11,1,14,0,1,9,-1,1,1,3,25,0,25,-1,16,-1,25,8,6,-13,15,-32,42,-1,-1,-10,-4,5,-8;chan:-78937,1125362,-5,-30,32,-6,15,-12,11,-2,12,-10,11,1,20,-14,14,7,19,-4,22,-84,6,-1,33,3,0,10,6,9,14,1,37,15,43,22,77,2,43,6,-2,11,15,8,2,13,8,0,2,7,-2,16,-13,10,-3,14,0,10,5,0,1,6,5,2,-3,4,6,19;ketan:-78937,1125362,-5,-30,32,-6,15,-12,11,-2,12,-10,11,1,14,-8,6,-6,3,0,5,6,6,1,10,0,9,-4,3,-6,20,-79,38,3,0,10,6,9,14,1,12,6,4,24;sant:-78937,1125362,-5,-30,32,-6,15,-12,11,-2,12,-10,11,1,20,-14,14,7,19,-4,23,-85,38,3,0,10,6,9,14,1,26,11,35,-131,23,-64,-5,-14,1,-19,-2,-8,-22,-27,1,-8,11,-4,0,-3,-6,-5,-8,2,-17,-17,-9,1,-14,-29,18,-11,1,-12,17,0,3,3,15,-4,7,-15,18,3,6,6,16,2,26,-18,1,-15,12,7,21,-7,9,3;coban:-78937,1125362,-5,-30,32,-6,15,-12,11,-2,12,-10,11,1,20,-14,14,7,19,-4,23,-85,38,3,0,10,6,9,14,1,26,11,35,-131,23,-64,-5,-14,1,-19,-2,-8,-22,-27,1,-8,11,-4,0,-3,-6,-5,-8,2,-17,-17,-9,1,-14,-29,18,-11,1,-12,17,0,3,3,15,-4,7,-15,18,3,6,6,16,2,26,-20,1,-13,-4,-4,-1,-9,-19,-22,-23,-1,-5,14,4,18,-9,9,-26,4,-6,-5,-23,0,-7,-4,-3,-6,1,-33,-24,4,-32,-15,-23,-4,-4,2,-6,-5,-13,2,-8,-18,-9,-9,-12,-4,-7,3;para:-78937,1125362,-5,-30,32,-6,15,-12,11,-2,12,-10,11,1,20,-14,14,7,19,-4,23,-85,38,3,0,10,6,9,14,1,26,11,35,-131,23,-64,-5,-14,1,-19,-2,-8,-22,-27,1,-8,11,-4,0,-3,-6,-5,-8,2,-17,-17,-9,1,-14,-27,2,-4,16,-9,1,-12,17,0,3,3,15,-4,7,-15,18,3,6,6,16,2,26,-18,1,-15,5,1,7,6,25,-6,14,14,4,0,-20,42,9,7,1,5,11,-2,3,20,7,0,-6,7,-22,7,6,12,-10,-6,6,19;moru:-78937,1125362,-5,-30,101,-43,33,3,24,-85,37,3,6,19,101,40,418,32,205,-29,21,-24,49,-18,8,-22,5,13,31,-2,63,39,25,-16,-10,28,18,9,3,19,19,-28,18,-1,59,51,20,-3,17,-21,15,4,4,-20,37,-10,-4,-12;rawon:-78937,1125362,3,25,10,1,1,91,8,6,-60,80,-33,20,-21,39,-21,67,-1,51,-13,37,-36,22,-26,39,-52,51,-21,44,-55,72,-23,21,-45,-1,-109,76,-51,-15,-33,2,-28,16,-23,21,7,29,-56,80,-9,22,-134,-52,-51,68,-11,41,-16,-2,-8,27,5,1;mall:-78937,1125362,3,25,10,1,1,91,8,6,-60,80,-33,20,-19,36,-23,71,-3,58,-14,32,-33,19,-26,39,-52,51,-21,44,-74,91,-48,1,-110,76,-45,-15,-46,4,-44,35,7,28,-14,29;jtp2:-78937,1125362,-2,-12,-3,-18,10,-2,15,-2,7,-2,2,-1,6,-6,7,-5,1,-1,7,0,3,-1,2,-2,5,-4,0,-2,-1,-1,-4,-4,-2,1,2,-3,2,-1;angkut:-78937,1125362,-5,-30,32,-6,15,-12,11,-2,12,-10,11,1,14,-8,6,-6,3,0,5,6,6,1,10,0,10,-4,25,-98,-1,-2,1,-9,-5,0";
-// Foto asli: taruh filenya di folder photos/, lalu tulis di sini, contoh {bakso:'photos/bakso.jpg'}
-const PHOTOS={};
 const RESMI=['jawatimurpark2','florawisata.santerra','burning.bar'];
 const TT={"bakso":[["kakelde","7621144367423687956"],["rrendezvous","7647211574859451655"]],"oen":[["mayosiii","7573994712403610887"],["naymachfud","7695311714795113748"]],"kayu":[["ulfahnurfaidah","7679131327119002897"],["mrcllynn","7690131482878184725"]],"bns":[["bibilcuu","7716089181323250952"],["silaquranna","7574036219089227015"]],"gala":[["cece_hobireview","7687858197524253970"],["eky.dzazillah","7676667938518207765"]],"jtp2":[["fyz15.05","7675949623147613458"],["jawatimurpark2","7661873174820244744"]],"jtp3":[["syifaa.rp8","7665910127022591252"],["jalanbarengrima","7677300483492531476"]],"chan":[["suroboyokluyuran22","7678919189351943442"]],"ketan":[["fridamubarak_","7647228497210952967"],["dirgafardha","7605244553049804048"]],"sant":[["florawisata.santerra","7710183789271567636"]],"coban":[["elwaysundai","7662361568545393941"],["rendi_orisa04","7706191145541324052"]],"rasa":[["firanofvn","7641963925105364245"],["indahagstyaa","7717089505710279956"]],"angkut":[["itsme_tata05","7661333086046670098"],["ardeliagadis","7695369226126626066"]],"para":[["jejakkeren","7699497144528555284"]],"burn":[["burning.bar","7688285453719538965"]],"moru":[["tiara.iqlimaa","7660736014348029205"],["info.cipos","7718568821568687380"]],"rawon":[["dwandinii","7650846954964176148"],["bettyaugustina","7668882005026802962"]],"mall":[["nalaswara.media","7717193431939845396"]],"oleh":[["silvertravel.co.id","7645577196521688341"],["alakbaaar","7717112063008525588"]],"bromo":[["bittydisini","7663098965894204693"],["jayaagungtravel","7654101219463531794"]],"awang":[["ikutdeppy","7680901012328107271"],["yusprat","7711722974595796244"]],"concrete":[["saperaaapir","7661223415306538260"],["bykeldra","7665646884517596424"]],"padda":[["malang.hiddenspace","7717190157014961416"],["az_miraaa","7692581847624076565"]],"blyss":[["kitakemanayap","7648528119040593172"],["maembolo","7670521234387373319"]],"zombie":[["tiwipes","7697223527925026068"],["strolling.at","7689660555266723092"]],"tenthirty":[["__temenjalan","7694148641740573973"]],"sangkudo":[["mass.daan","7710219636377275654"],["akuputriii_","7723092054632402182"]],"calathea":[["makaneanak","7722120717487049991"]],"lafayette":[["and.youu_","7684535843763113237"],["agnesswae","7677074790607310100"]],"dialoogi":[["sunflavr","7627001252961979668"]],"rempah":[["lian.we19","7585454506733817108"]],"khasjawa":[["bestie_kuliner","7700166634991848724"]],"buani":[["argyabrat","7707556350456286485"]],"sidik":[["hailizha","7705640815212711186"],["shieny_mua","7598789023498390804"]],"hotplet":[["diah____ajeng","7704701695145659669"]],"pecel":[["sellagraceya14","7659295461538336017"]],"rampal":[["moifoodjournal","7648615185476816146"],["haiapreel","7710907709889203477"]],"hoklay":[["cinthacintho","7622255324099300629"],["hailizha","7644019437045140743"]],"jtp1":[["masmudagalawi","7701513449041431826"],["liliekandriani","7643060014877265173"]],"eco":[["eky.dzazillah","7643711027019812116"],["wisataceria123","7723549119381245236"]],"selecta":[["bibilcuu","7720796061949807879"]],"miku":[["zilaa.ofc","7704573698749156626"],["scorberryy","7723647057742843144"]],"baloga":[["liliekandriani","7674266962230529301"],["bibilcuu","7668721110191459602"]],"bep":[["marcarolinaaa","7620533388163829009"],["mardaahsany","7720564912233237761"]],"omahkayu":[["yusuf.ziqry","7493503052154948882"],["travelingfoodie_1","7539922340038151432"]],"alun":[["jalansamanana","7656349380370255124"],["liburanjawatimur","7591507421407792402"]],"jodipan":[["kalkun.review.nusa","7700196589272403221"]],"rais":[["dddaegu","7599644655885634837"]],"talun":[["pumesaa","7653033770718727444"]],"lanang":[["riamirota","7663780580357590293"],["dialogsenja","7509069868734434565"]],"parang":[["urfriendtrip","7530442263676112144"],["novanardiansyah398","7721024400857828629"]]};
-const $=s=>document.getElementById(s),KEY='mlg-v1';
+
+const KIND={};
+const $=s=>document.getElementById(s),$$=s=>document.querySelectorAll(s),KEY='mlg-v1';
 let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+S.add=S.add||{};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const nm=i=>i.name.replace('Alternatif: ','');
-/* ---------- ilustrasi poster ---------- */
-const P=(d,f,x='')=>`<path d="${d}" fill="${f}" ${x}/>`,C=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`,R=(x,y,w,h,f,rx=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}"/>`;
-const many=(n,f)=>Array.from({length:n},(_,i)=>f(i,(i*73%97)/97,(i*41%89)/89)).join('');
-const hills=(a,b,y=100)=>P(`M0 ${y+20}L60 ${y-30}L105 ${y}L180 ${y-55}L255 ${y+5}L300 ${y-25}L360 ${y+15}V180H0Z`,a)+P(`M0 ${y+40}Q90 ${y} 180 ${y+35}T360 ${y+25}V180H0Z`,b);
-const table=R(0,140,360,40,'#7a4a2c')+R(0,140,360,5,'#94613c');
-const cup=x=>P(`M${x} 112h38l-5 34h-28z`,'#f2ead8')+P(`M${x+37} 118q18 2 -3 18`,'none','stroke="#f2ead8" stroke-width="4"')+P(`M${x+12} 104q-8-12 3-22M${x+25} 104q-8-12 3-22`,'none','stroke="#fff" stroke-width="2" opacity=".6"');
-const bowl=(soup,bits)=>R(0,0,360,180,'#2f4a3d')+R(0,118,360,62,'#7a4a2c')+P('M95 92h170q-6 62-85 66-79-4-85-66z','#e9e1cc')+`<ellipse cx="180" cy="92" rx="85" ry="22" fill="#f6f1e2"/><ellipse cx="180" cy="93" rx="72" ry="16" fill="${soup}"/>`+bits+P('M122 122q58 16 116 0','none','stroke="#2e5d86" stroke-width="4"')+P('M236 80L318 22M248 84L326 36','none','stroke="#c99a5b" stroke-width="4"')+P('M150 66q-10-16 4-30M185 62q-10-16 4-30M214 68q-10-16 4-30','none','stroke="#fff" stroke-width="3" opacity=".35"');
-const SCENE={
- bakso:()=>bowl('#b9822f',C(155,90,15,'#8d6b55')+C(186,95,14,'#9a7760')+C(212,89,12,'#8d6b55')+many(9,(i,a,b)=>C(125+a*110,86+b*14,2.5,'#5f8a3a'))),
- rawon:()=>bowl('#23170f',many(5,(i,a,b)=>R(135+i*19,84+b*10,15,11,'#6a3d26',3))+C(222,90,9,'#f3e6c4')+C(222,90,4,'#e6a62a')),
- ketan:()=>R(0,0,360,180,'#6d3340')+table+`<ellipse cx="180" cy="136" rx="112" ry="20" fill="#e9e1cc"/>`+P('M108 134q10-52 72-52t72 52z','#f7f1de')+P('M130 104q50-34 100 0l-8 8q-8-8-14 6-12-14-22 0-14-12-22 2-12-14-20-4z','#5a3218')+many(30,(i,a,b)=>R(130+a*100,88+b*20,6,2,'#f0c65a')),
- oen:()=>R(0,0,360,180,'#c9a27a')+many(9,i=>R(i*44,0,22,140,'#bd9068'))+table+P('M150 92h60l-22 38v10h18v6h-52v-6h18v-10z','#e8f0ee',' opacity=".85"')+C(166,84,19,'#e7b7b0')+C(195,84,19,'#f3e3b5')+C(181,64,18,'#6b4228')+C(183,45,6,'#a8252f'),
- kayu:()=>R(0,0,360,180,'#e8b974')+C(300,40,24,'#f8e3ae')+many(6,(i,a)=>{const h=70+a*45,x=i*60,c=['#a9482a','#2f5141','#d8c7a0','#44607a'][i%4];return R(x,150-h,56,h,c)+P(`M${x-3} ${150-h}L${x+28} ${126-h}L${x+59} ${150-h}Z`,'#5b2f22')+many(4,k=>R(x+10+(k%2)*22,160-h+Math.floor(k/2)*24,14,16,'#f6e3a8',7))})+R(0,148,360,32,'#4a453d')+many(8,i=>R(i*48+8,163,22,3,'#e9dfc4'))+R(178,92,4,58,'#222')+C(180,90,8,'#ffe08a'),
- naik:()=>R(0,0,360,180,'#9fc0c4')+hills('#5d7f6a','#37573f')+R(130,92,100,60,'#efe5cc')+P('M118 96L180 54L242 96Z','#a9482a')+R(170,118,22,34,'#5b3a26')+R(140,108,20,18,'#f2c464')+R(202,108,20,18,'#f2c464'),
- bns:()=>R(0,0,360,180,'#141a33')+many(40,(i,a,b)=>C(a*360,b*90,1,'#fff'))+P('M180 80L138 170M180 80L222 170','none','stroke="#8f96b8" stroke-width="6"')+C(180,80,62,'none','stroke="#8f96b8" stroke-width="3"')+many(12,i=>{const t=i*Math.PI/6,x=180+62*Math.cos(t),y=80+62*Math.sin(t);return P(`M180 80L${x} ${y}`,'none','stroke="#8f96b8"')+C(x,y,8,['#f4c04e','#e0604f','#59b7a6'][i%3])})+many(5,(i,a,b)=>{const x=30+i*75,y=20+b*45;return many(10,k=>{const t=k*.628;return P(`M${x+5*Math.cos(t)} ${y+5*Math.sin(t)}L${x+17*Math.cos(t)} ${y+17*Math.sin(t)}`,'none',`stroke="${['#ffd76a','#ff8d7a','#8fe0d0'][i%3]}" stroke-width="2"`)})})+R(0,160,360,20,'#0c1022'),
- gala:()=>R(0,0,360,180,'#3a1f2b')+many(30,(i,a,b)=>C(a*360,b*90,3+a*5,'#f2c464','opacity=".25"'))+table+R(100,96,8,44,'#eee')+C(104,86,7,'#ffb347')+P('M150 80h34q0 28-17 30-17-2-17-30zM210 80h34q0 28-17 30-17-2-17-30z','#f1d9a0',' opacity=".8"')+P('M167 110v30M227 110v30','none','stroke="#eee" stroke-width="3"'),
- jtp2:()=>R(0,0,360,180,'#f0c27b')+C(80,62,30,'#f8e1a6')+hills('#c48a55','#8a6a3a',125)+P('M210 165V112l8-4v-66l-8-4 4-12 24 2 10 12-14 6-4 62 40 4 6 50h-8l-8-34h-24l-6 37h-8v-37z','#5a3a22')+many(8,(i,a,b)=>C(224+a*30,50+b*75,4,'#c48a55'))+R(60,110,8,55,'#4d3a24')+`<ellipse cx="64" cy="104" rx="46" ry="16" fill="#4f6b3a"/>`,
- jtp3:()=>R(0,0,360,180,'#d9795a')+C(280,55,32,'#f6d08a')+hills('#8c4b4a','#3f4a35',120)+P('M60 150q50-10 80-48 14-18 42-16l18-40 30-6 24 12-6 14-24-2-12 34q-4 30-24 38v34h-12v-28h-18v28h-12v-32q-34-2-86 12z','#243524')+C(232,49,3,'#f6d08a'),
- cafe:()=>R(0,0,360,180,'#b9d3d1')+C(285,45,20,'#fbeec0')+hills('#6f9382','#46695a',92)+R(0,112,360,4,'#2b332c')+many(9,i=>R(i*44+4,112,4,30,'#2b332c'))+table+cup(130)+cup(196),
- sant:()=>R(0,0,360,180,'#a9cbe0')+hills('#6d9273','#4c7a4a',80)+P('M145 110V72l12-22 12 22v-14l12-24 12 24v14l12-22 12 22v38z','#efe3cd')+many(7,r=>many(34,i=>C(i*11+(r%2)*5,112+r*10,4+r*.4,['#c8423b','#e9b53a','#d6699a','#f1ead8'][r%4]))),
- coban:()=>R(0,0,360,180,'#24402f')+P('M0 0h140l-10 180H0zM230 0h130v180H220z','#3d5a3c')+P('M160 0h50l10 150h-70z','#dcecee')+P('M172 0v145M190 0v150M202 0v140','none','stroke="#fff" stroke-width="3"')+`<ellipse cx="185" cy="160" rx="100" ry="20" fill="#6fa3a5"/>`+many(30,(i,a,b)=>C(135+a*100,135+b*22,4+b*6,'#fff','opacity=".5"'))+many(40,(i,a,b)=>C((i%2?0:265)+a*95,b*180,9+a*9,'#4f7344','opacity=".75"')),
- angkut:()=>R(0,0,360,180,'#d9c9a3')+many(5,i=>R(i*76+6,25,62,100,['#9c5a44','#5d7a78','#b98d52'][i%3])+many(4,k=>R(i*76+14+(k%2)*28,38+Math.floor(k/2)*30,18,20,'#f4e8c8',9)))+R(0,135,360,45,'#57524a')+P('M80 140q2-22 34-26l24-30q8-8 22-8h48q14 0 22 12l18 26q34 2 36 26l-4 8H84z','#9e2f2a')+P('M146 90h26v24h-44zM180 90h28l18 24h-46z','#cfe3e6')+C(122,150,19,'#1d1d1b')+C(122,150,8,'#d8d2c2')+C(248,150,19,'#1d1d1b')+C(248,150,8,'#d8d2c2'),
- para:()=>R(0,0,360,180,'#2b2a55')+R(0,55,360,30,'#7a4668')+R(0,80,360,20,'#c96a4c')+hills('#1b2238','#10151f',100)+many(140,(i,a,b)=>C((i*137)%360,128+b*50,.8+a,'#ffd47a'))+P('M95 45q40-35 80 0-40-12-80 0z','#e0604f')+P('M95 45l40 34 40-34M122 37l13 42 13-42','none','stroke="#eee" stroke-width=".8"')+C(135,83,4,'#eee'),
- burn:()=>R(0,0,360,180,'#f3b183')+R(0,0,360,50,'#e8957c')+C(180,95,34,'#ffe6a8')+hills('#9b7188','#54566b',95)+many(6,(i,a,b)=>`<ellipse cx="${a*360}" cy="${120+b*30}" rx="70" ry="9" fill="#f6e6da" opacity=".55"/>`)+table+cup(160),
- mall:()=>R(0,0,360,180,'#a8c3cc')+R(60,40,240,115,'#e7ddc6')+R(45,30,270,14,'#8a4a34')+many(18,i=>R(76+(i%6)*36,58+Math.floor(i/6)*28,24,18,'#4d6f82'))+R(155,118,50,37,'#2b332c')+R(0,155,360,25,'#6b6458'),
- oleh:()=>R(0,0,360,180,'#c8a55e')+table+P('M90 74h70l8 68H82z','#8a4a34')+P('M108 74q0-30 17-30t17 30','none','stroke="#5b2f22" stroke-width="5"')+R(178,96,70,46,'#2f5141',3)+R(188,72,52,24,'#e9e1cc',3)+C(274,120,22,'#8aa83f')+C(303,126,17,'#b7432f')+P('M274 98q4-14 14-12','none','stroke="#3d5a2a" stroke-width="3"'),
- bromo:()=>R(0,0,360,180,'#e99a6b')+R(0,0,360,45,'#5a5684')+C(70,80,24,'#ffe1a0')+P('M20 130L120 55l30 10 80 70z','#4a4258')+P('M150 135l50-55q18-8 40 0l60 58z','#6b5560')+P('M210 75q-20-20 4-32t-2-28q32 8 18 28t4 32z','#f2e4da',' opacity=".8"')+P('M0 128q90-18 180 4t180-6v54H0z','#c9b19a')+R(70,145,44,18,'#2f5141',3)+C(80,165,7,'#1c1c1a')+C(105,165,7,'#1c1c1a')
-};
-const KIND={chan:'cafe',moru:'cafe',rasa:'cafe'};
-let uid=0;
-function pic(id,cls=''){
- if(PHOTOS[id])return `<img class="art ${cls}" src="${PHOTOS[id]}" alt="Foto ${nm(byId(id))}">`;
- const g='g'+(++uid);
- return `<svg class="art ${cls}" viewBox="0 0 360 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustrasi ${nm(byId(id))}">${(SCENE[KIND[id]||id]||SCENE.naik)()}<filter id="${g}"><feTurbulence baseFrequency=".9" numOctaves="2"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .35 0 0 0 .35 0"/></filter><rect width="360" height="180" filter="url(#${g})"/></svg>`;
-}
-
-
 /* ---------- pilihan tambahan ---------- */
 const EXTRA=[];
 function X(id,cat,name,lat,lng,lo,hi,rating,count,hours,desc,scene,o={}){
@@ -242,8 +241,8 @@ X("concrete","Cafe","Concrete Batu",-7.833745,112.521777,35000,100000,4.5,3957,"
 X("padda","Cafe","Padda Coffee",-7.800466,112.525572,20000,50000,4.7,898,"08.00–17.00","Ngopi di Tulungrejo, arah Gunung Arjuno. Datang siang.","cafe",{"est": true});
 X("blyss","Cafe","Blyss Cafe",-7.850148,112.539576,20000,50000,4.5,1731,"08.00–22.00","Cafe cozy di Bumiaji dengan pemandangan alam.","cafe",{"est": true});
 X("zombie","Cafe","Zombie Farmer",-7.855986,112.515687,20000,50000,4.8,557,"08.00–22.00","Cafe di Sumberejo, rating Google-nya paling tinggi di daftar cafe Batu ini.","cafe",{"est": true});
-X("tenthirty","Cafe","Tenthirty Coffee",-7.904326,112.522242,17000,50000,3.6,320,"","Cafe baru di hutan pinus, menu mulai 17rb. Rame di TikTok tapi rating Google 3,6.","cafe",{"est": true, "tt": "https://www.tiktok.com/@venialvira/video/7576489020574731538"});
-X("sangkudo","Cafe","Sang Kudo",-7.881395,112.522643,18000,50000,4.5,1730,"10.00–23.00","Cafe luas dekat kandang kuda, banyak lesehan, malam kelihatan lampu kota.","cafe",{"est": true, "tt": "https://www.tiktok.com/@yourtravelmates/video/7293154075602881797"});
+X("tenthirty","Cafe","Tenthirty Coffee",-7.904326,112.522242,17000,50000,3.6,320,"","Cafe baru di hutan pinus, menu mulai 17rb. Rame di TikTok tapi rating Google 3,6.","cafe",{"est": true});
+X("sangkudo","Cafe","Sang Kudo",-7.881395,112.522643,18000,50000,4.5,1730,"10.00–23.00","Cafe luas dekat kandang kuda, banyak lesehan, malam kelihatan lampu kota.","cafe",{"est": true});
 X("calathea","Cafe","Calathea Garden",-7.980748,112.629032,20000,50000,4.9,834,"08.00–22.00","Cafe taman di Kauman, Kota Malang.","cafe",{"est": true});
 X("lafayette","Cafe","Lafayette Coffee & Eatery",-7.976207,112.629058,35000,100000,4.4,6110,"06.00–22.30","Cafe di Jl. Semeru, Kota Malang. Buka dari pagi.","cafe",{"est": true});
 X("dialoogi","Cafe","Dialoogi Space & Coffee",-7.940222,112.623777,20000,50000,4.7,1747,"09.00–21.00","Coffee space di Soekarno Hatta, Kota Malang.","cafe",{"est": true});
@@ -258,7 +257,7 @@ X("hoklay","Kuliner","Hok Lay",-7.98455,112.634284,25000,60000,4.4,4588,"09.00�
 X("jtp1","Wisata","Jatim Park 1",-7.884152,112.524827,120000,170000,4.5,19078,"08.30–16.30","Wahana permainan plus edukasi. Cek harga hari H di jtp.id.","jtp3",{"est": true});
 X("eco","Wisata","Eco Active Park",-7.887775,112.52661,60000,100000,4.6,27931,"08.30–16.30","Taman edukasi di kawasan Jatim Park, sering digabung tiket JTP 2.","jtp2",{"est": true});
 X("selecta","Wisata","Taman Rekreasi Selecta",-7.819146,112.526361,50000,80000,4.5,40147,"07.00–17.00","Taman bunga, kolam, dan wahana. Reguler 50rb, paket wahana 80rb.","sant");
-X("miku","Wisata","Mikutopia",-7.812127,112.530466,45000,95000,4.4,1463,"08.00–17.00","Theme park tema jamur. Promo libur: 45rb reguler, 95rb terusan 25 wahana (21 Des – 8 Jan).","bns",{"tt": "https://www.tiktok.com/@andreyongz/video/7617673465956551957"});
+X("miku","Wisata","Mikutopia",-7.812127,112.530466,45000,95000,4.4,1463,"08.00–17.00","Theme park tema jamur. Promo libur: 45rb reguler, 95rb terusan 25 wahana (21 Des – 8 Jan).","bns",{});
 X("baloga","Wisata","Baloga (Batu Love Garden)",-7.86333,112.542924,55000,110000,4.6,6770,"08.30–16.30","Taman bunga dan wahana. Mulai 55rb, hari libur mulai 110rb.","sant");
 X("bep","Wisata","Batu Economis Park",-7.912676,112.548717,25000,70000,4.4,9319,"08.30–16.30","Opsi hemat: tiket masuk 25rb, terusan 70rb.","jtp3");
 X("omahkayu","Wisata","Omah Kayu",-7.854949,112.497805,15000,40000,4.4,1875,"09.00–17.00","Rumah pohon di Gunung Banyak, sebelahan sama Paralayang.","naik",{"est": true});
@@ -268,146 +267,201 @@ X("rais","Alam","Coban Rais",-7.911677,112.518434,15000,35000,4.2,5627,"07.00–
 X("talun","Alam","Coban Talun",-7.801694,112.516345,15000,35000,4.5,2595,"07.00–17.00","Air terjun dan hutan pinus, dekat Mikutopia.","coban",{"est": true});
 X("lanang","Alam","Coban Lanang",-7.870519,112.551503,10000,25000,4.6,1307,"08.00–16.00","Air terjun di Pandanrejo, Bumiaji.","coban",{"est": true});
 X("parang","Alam","Coban Parang Tejo",-7.931998,112.512851,10000,25000,4.4,761,"08.00–17.30","Air terjun di Kucur, Dau. Cek kondisi jalan dulu kalau hujan.","coban",{"est": true});
-const all=DAYS.flatMap(d=>d.items).concat(EXTRA),byId=id=>all.find(i=>i.id===id);
-S.add=S.add||{};
-const dayItems=n=>DAYS[n].items.concat(EXTRA.filter(i=>S.add[i.id]===n));
-$('cover').innerHTML=pic('para','hero-art');if(innerWidth<600)$('cover').firstElementChild.setAttribute('viewBox','35 0 200 180');
-const rp=n=>n>=1e6?'Rp'+(n/1e6).toLocaleString('id-ID',{maximumFractionDigits:2})+' jt':'Rp'+Math.round(n/1000)+'rb';
-const range=(a,b)=>a===b?rp(a):rp(a)+' – '+rp(b);
-const inB=i=>S['b_'+i.id]??!i.alt;
-const price=i=>i.noprice||(i.free?'Gratis / bebas':range(i.lo,i.hi));
-const link=(h,t,c='')=>`<a class="btn ${c}" href="${h}" target="_blank" rel="noopener">${t}</a>`;
-const place=i=>i.map||nm(i)+' Malang';
-const km=v=>String(v.toFixed(1)).replace('.',',');
-const crow=id=>{const g=G[id],r=Math.PI/180,x=(g[3]-HOME[1])*r*Math.cos(HOME[0]*r),y=(g[2]-HOME[0])*r;return Math.hypot(x,y)*6371};
-const dist=id=>!G[id]?'':G[id][0]!=null?`${String(G[id][0]).replace('.',',')} km · ±${G[id][1]} mnt dari homestay`:`±${km(crow(id))} km garis lurus dari homestay`;
-const routeUrl=i=>i.id==='naik'?'https://share.google/deBbvTfWPLG0KBThH':'https://www.google.com/maps/dir/?api=1&origin='+HOME+'&destination='+encodeURIComponent(place(i));
-const fotoUrl=i=>'https://www.google.com/search?tbm=isch&q='+encodeURIComponent(place(i));
-const pos=id=>id==='home'||id==='naik'?HOME:G[id]?[G[id][2],G[id][3]]:null;
 
-/* ---------- kartu & detail ---------- */
-const card=i=>`<article class="it reveal ${S['d_'+i.id]?'done':''}" data-open="${i.id}" tabindex="0"><div class="ph">${pic(i.id)}<span class="badge">${i.time}${i.alt?' · opsi':''}</span><button class="tick" data-tick="${i.id}" aria-pressed="${!!S['d_'+i.id]}" aria-label="Tandai udah: ${nm(i)}">✓</button></div><div class="body"><h3>${i.name}</h3><div class="meta">${dist(i.id)||'Basecamp &amp; sekitar'}</div><div class="foot"><b>${price(i)}</b><span>Detail →</span></div></div></article>`;
-function renderDays(){
- $('days').innerHTML=DAYS.map((d,n)=>`<div data-day="${n}" ${n===cur?'':'hidden'}><div class="dayhead"><h3>${d.title}</h3><p>${d.sub}</p></div><div class="grid">${dayItems(n).map(i=>card(S.add[i.id]===n?{...i,time:'Tambahan'}:i)).join('')}</div></div>`).join('');
- observe();
+/* foto Unsplash: [id foto, fotografer, lokasi yang ditandai fotografernya]. Tanpa lokasi = foto contoh.
+   Mau pakai foto sendiri? Taruh di folder photos/, lalu isi OWN, misalnya {bakso:'photos/bakso.jpg'} */
+const OWN={};
+const F={
+bakso:['1687425973269-af0d62587769','mans130192'],oen:['1597249536924-b226b1a1259d','kelseycurtis'],kayu:['1721879223016-96dbd4952ffd','filipephotographs','Kota Malang'],
+naik:['1702992159379-80b8fd337cd7','fajriyan','Kota Batu'],bns:['1565009520170-c809ddd9ac3c','jimgade'],gala:['1772479020020-9bd8d2f577d0','kikiz'],
+jtp2:['1698792439327-1312ed82dc76','ep_petrus','Batu Secret Zoo'],jtp3:['1551016038-5687e313f6a8','ainikolov'],chan:['1754494590589-0d5ba1aed922','p_kuzovkova'],ketan:['1711161988375-da7eff032e45','michalali'],
+sant:['1721436116304-8ba5e9f9f2f8','gakusuyama'],coban:['1689824780680-1bde7b477e16','inugcreate','Coban Rondo'],rasa:['1727081979210-ff973479b458','p_kuzovkova'],angkut:['1698139603263-f3b35e56abdd','ep_petrus','Museum Angkut'],para:['1536645088750-6d686586ec1a','kukuhnapaki','Gunung Banyak, Batu'],
+burn:['1622993288089-18298ec89b78','andreacaramello'],moru:['1785126959456-6e1387196141','danbegel'],rawon:['1677921739245-4efaa1914ef3','aldrinrachmanpradana'],mall:['1781967653059-f34f7f4f7365','declansun'],oleh:['1757901797529-dea7878b0919','missxnou'],bromo:['1602154663343-89fe0bf541ab','alessionord','Gunung Bromo'],
+awang:['1709548145082-04d0cde481d4','oliverguhr'],concrete:['1555396273-367ea4eb4db5','shawnanggg'],padda:['1723724537190-8062a9515ca8','wanderlandjournal'],blyss:['1761344788378-8e51e4735352','joestudios'],zombie:['1627743914480-5c0a391767f0','donhu06'],tenthirty:['1776516119225-92e9b4cb356c','mclee'],sangkudo:['1654693519854-175cee0fa7d6','anna_c_wilhelm'],calathea:['1692627806647-2ca49614fa44','jetztabertempo'],lafayette:['1770739538932-433941c1267e','clementproust'],dialoogi:['1693572292294-2f80e1d03cf1','alvianwidyatama'],
+rempah:['1655740247333-a044983d729d','heyalifiano'],khasjawa:['1666239308347-4292ea2ff777','mufidpwt'],buani:['1677921755291-c39158477b8e','aldrinrachmanpradana'],sidik:['1569058242252-623df46b5025','0x00kevin'],hotplet:['1742808838159-1848c1a36209','sholahudienn'],pecel:['1647093953000-9065ed6f85ef','iosipratama'],rampal:['1681378128359-a5c2492a3535','his_and'],hoklay:['1747317368514-590dad462536','yosephsyahriel'],
+jtp1:['1707575532556-9e4febd8c171','yogasukma'],eco:['1698791953711-00a848d104a6','ep_petrus','Eco Green Park, Batu'],selecta:['1778594006034-230d11763ebb','anastasioskara'],miku:['1774884735951-1d47f73e0be9','malwinanogaj'],baloga:['1792831768311-631b6becfef0','ep_petrus','Baloga'],bep:['1708157730402-67cc5b19e335','fathrohman_'],omahkayu:['1789089593299-1a3cd6ebbfcf','arditoryan','Dekat Paralayang, Batu'],alun:['1700276928261-8feddc666239','mrofisr','Kota Batu'],jodipan:['1763458671940-3c9b7f3a2b65','kkevinkald','Kota Malang'],
+rais:['1653182771511-293eda6ab40b','amanyfm'],talun:['1695354059874-51c9ce6cc77f','fajriyan','Coban Talun'],lanang:['1642869647567-756d4ae4ac63','arrashid8'],parang:['1615104168825-3d6391ccc228','timrael']};
+const WALL=[['1652940617977-9963c4fbf522','aldrinrachmanpradana'],['1671965448417-0582cb361168','ahmadsyarifm'],['1695354059874-51c9ce6cc77f','fajriyan'],['1670914256357-f573dd45ae58','farishidayat_15'],['1602154663343-89fe0bf541ab','alessionord']];
+const un=(k,w,h)=>`https://images.unsplash.com/photo-${k}?auto=format&fit=crop&w=${w}&h=${h}&q=72`;
+const url=(id,w,h)=>OWN[id]||un(F[id][0],w,h);
+const img=(id,w,h,x='')=>`<img src="${url(id,w,h)}" alt="${F[id][2]?'Foto '+F[id][2]:''}" width="${w}" height="${h}" loading="lazy" decoding="async" ${x}>`;
+const IC={check:'<path d="M5 12.500l4.500 4.500L19 7.500"/>',route:'<path d="M20 4L4 11l7 2 2 7z"/>',map:'<path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.400"/>',photo:'<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.500" cy="10" r="1.500"/><path d="M4 17l5-4 3 2 4-4 5 5"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',play:'<path d="M7 4.500v15l12-7.500z"/>',ext:'<path d="M9 5l7 7-7 7"/>',home:'<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>'};
+const ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+
+/* ---------- data bantu ---------- */
+DAYS.forEach(d=>d.items.forEach(i=>{i.name=i.name.replace('Alternatif: ','').replace(' (opsional)','').replace(/^./,c=>c.toUpperCase());if(i.id==='burn')i.opt=true}));
+const all=DAYS.flatMap(d=>d.items).concat(EXTRA),byId=id=>all.find(i=>i.id===id);
+const added=n=>EXTRA.filter(i=>S.add[i.id]===n),dayItems=n=>DAYS[n].items.concat(added(n));
+const rp=n=>n>=1e6?'Rp'+(n/1e6).toLocaleString('id-ID',{maximumFractionDigits:2})+' jt':'Rp'+Math.round(n/1000)+'rb';
+const range=(a,b)=>a===b?rp(a):rp(a)+' – '+rp(b).replace(a<1e6&&b<1e6?'Rp':'\0','');
+const inB=i=>S['b_'+i.id]??!i.alt;
+const price=i=>i.noprice?i.noprice[0].toUpperCase()+i.noprice.slice(1):i.free?'Gratis':range(i.lo,i.hi);
+const dec=v=>String(v).replace('.',',');
+const crow=id=>{const g=G[id],r=Math.PI/180,x=(g[3]-HOME[1])*r*Math.cos(HOME[0]*r),y=(g[2]-HOME[0])*r;return Math.hypot(x,y)*6371};
+const far=id=>!G[id]?0:G[id][0]??crow(id);
+const dist=id=>!G[id]?'':G[id][0]!=null?`${G[id][0]<1?Math.round(G[id][0]*100)*10+' m':dec(G[id][0])+' km'}, ${G[id][1]} menit`:`sekitar ${dec(crow(id).toFixed(1))} km`;
+const place=i=>i.map||i.name+' Malang',HOMEURL='https://share.google/deBbvTfWPLG0KBThH';
+const routeUrl=i=>i.id==='naik'?HOMEURL:'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(place(i));
+const pos=id=>id==='home'||id==='naik'?HOME:G[id]?[G[id][2],G[id][3]]:null;
+const wide=matchMedia('(min-width:1000px)');
+
+/* ---------- pindah menu ---------- */
+const scr={};
+function go(v){
+ if(v==='peta'&&wide.matches)v='rencana';
+ scr[document.body.dataset.v]=scrollY;document.body.dataset.v=v;
+ $$('.dock button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ scrollTo(0,scr[v]||0);if(v==='peta'){map?.invalidateSize({animate:false});fit()}
 }
-let cur=0,cat='Semua',order='dekat';
-const xcard=i=>`<article class="it reveal" data-open="${i.id}" tabindex="0"><div class="ph">${pic(i.id)}<span class="badge">${i.cat}</span>${S.add[i.id]!=null?`<span class="badge" style="left:auto;right:12px">✓ ${DAYS[S.add[i.id]].tab}</span>`:''}</div><div class="body"><h3>${i.name}</h3><div class="meta"><span class="star">★ ${String(i.rating).replace('.',',')}</span> (${i.count.toLocaleString('id-ID')}) · ${dist(i.id).replace(' dari homestay','')}</div><div class="foot"><b>${price(i)}</b><span>Detail →</span></div></div></article>`;
-function renderX(){
- const q=$('q').value.trim().toLowerCase(),far=i=>G[i.id][0]??crow(i.id);
- const l=EXTRA.filter(i=>(cat==='Semua'||i.cat===cat)&&i.name.toLowerCase().includes(q)).sort((a,b)=>order==='dekat'?far(a)-far(b):order==='rating'?b.rating-a.rating||b.count-a.count:a.lo-b.lo);
- $('explore').innerHTML=l.map(xcard).join('')||'<p>Gak ketemu. Coba kata lain.</p>';
- $('cats').innerHTML=['Semua','Cafe','Kuliner','Wisata','Alam'].map(c=>`<button class="btn" data-cat="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
- $('sorts').innerHTML=[['dekat','Terdekat'],['rating','Rating'],['murah','Termurah']].map(([k,t])=>`<button class="btn" data-sort="${k}" aria-pressed="${k===order}">${t}</button>`).join('');
- observe();
+
+/* ---------- rencana ---------- */
+let cur=0;
+const [w1,w2]=$$('.wall');let wOn=w1;
+function wall(n){const next=wOn===w1?w2:w1,u=un(WALL[n][0],innerWidth<700?900:1200,1800),im=new Image();im.onload=()=>{if(cur!==n)return;next.style.backgroundImage=`url("${u}")`;next.classList.add('on');wOn.classList.remove('on');wOn=next};im.src=u}
+const tickBtn=i=>`<button class="ck" data-tick="${i.id}" aria-pressed="${!!S['d_'+i.id]}" aria-label="Udah: ${i.name}"><i>${ic('check')}</i></button>`;
+const line=i=>[dist(i.id),i.free&&!i.noprice?'':price(i)].filter(Boolean).join(', ').replace(/menit, /,'menit, ');
+const row=(i,t)=>`<div class="row ${S['d_'+i.id]?'done':''}"><button class="go" data-open="${i.id}">${img(i.id,160,160)}<span style="min-width:0"><span class="t">${t}</span><h3>${i.name}</h3><p class="s">${dist(i.id)||(i.id==='naik'?'Homestay kita':price(i))}</p></span></button>${tickBtn(i)}</div>`;
+const nextCard=i=>`<div class="row next"><button class="pic" data-open="${i.id}" aria-label="Buka ${i.name}">${img(i.id,800,500)}<span class="lab g">Berikutnya, ${i.time}</span></button><div class="line"><div><h3>${i.name}</h3><p class="s">${line(i)||'Homestay kita'}</p></div>${tickBtn(i)}</div><div class="acts"><a class="btn pri" href="${routeUrl(i)}" target="_blank" rel="noopener">${ic('route')}Rute</a><button class="btn" data-open="${i.id}">Lihat detail</button></div></div>`;
+function renderPlan(){
+ const d=DAYS[cur],main=d.items.filter(i=>!i.alt||d.tab==='Bonus'),alt=d.items.filter(i=>i.alt&&d.tab!=='Bonus'),mine=added(cur),nx=main.find(i=>!S['d_'+i.id]),dn=main.filter(i=>S['d_'+i.id]).length;
+ const [date,title]=d.title.includes(' · ')?d.title.split(' · '):['',d.title.replace('Bonus: ','')];
+ $('plan').innerHTML=`<div class="dayt"><h2>${title}</h2><p>${d.sub}</p></div>
+ <div class="g panel"><h3>${dn===main.length?'Beres semua':d.tab==='Bonus'?'Opsional':dn?`${dn} dari ${main.length} beres`:date}</h3>${main.map(i=>i===nx?nextCard(i):row(i,i.time+(i.opt?', opsional':''))).join('')}</div>
+ ${mine.length?`<div class="g panel"><h3>Tambahan dari lu</h3>${mine.map(i=>row(i,i.cat)).join('')}</div>`:''}
+ ${alt.length?`<div class="g panel"><h3>Cadangan kalau ganti rencana</h3>${alt.map(i=>row(i,i.time)).join('')}</div>`:''}
+ ${cur<4?`<button class="btn g" style="width:100%" data-addto>Tambah tempat ke hari ini</button>`:''}`;
 }
-function open(id){
- if($('dlg').open)$('dlg').close();
- const i=byId(id);
- let l=link(routeUrl(i),'Rute','pri')+link(fotoUrl(i),'Foto asli');
- (TT[i.id]||[]).forEach(([u,v])=>l+=link(`https://www.tiktok.com/@${u}/video/${v}`,'▶ @'+u+(RESMI.includes(u)?' (akun tempatnya)':'')));
- if(pos(i.id))l+=`<button class="btn" data-see="${i.id}">Lihat di peta</button><button class="btn" data-here="${i.id}">Kita di sini</button>`;
- if(i.extra)l=DAYS.slice(0,4).map((d,n)=>`<button class="btn ${S.add[i.id]===n?'on':''}" data-add="${i.id}|${n}">${S.add[i.id]===n?'✓':'+'} ${d.tab}</button>`).join('')+'<div style="width:100%"></div>'+l;
- else if(!i.free)l+=`<button class="btn ${inB(i)?'on':''}" data-bud="${i.id}" aria-pressed="${inB(i)}">Masuk budget</button>`;
- $('dlg').innerHTML=`<button class="x" data-close aria-label="Tutup">✕</button>${pic(i.id)}<div class="in"><div class="meta">${i.extra?'★ '+String(i.rating).replace('.',',')+' Google'+(i.hours?' · '+i.hours:''):i.time}${dist(i.id)?' · '+dist(i.id):''}</div><h2>${i.name}</h2><p>${i.desc}</p><b>${price(i)}${i.free||i.noprice?'':' /orang'}</b>${i.est?' <small>(perkiraan)</small>':''}${i.tip?`<div class="tip">${i.tip}</div>`:''}<div class="acts">${l}</div></div>`;
- $('dlg').showModal();
+$('days').innerHTML=DAYS.map((d,n)=>{const [a,b]=d.tab.split(' ');return `<button role="tab" data-day="${n}">${b?`<small>${a}</small><b>${b}</b>`:'<small>Bonus</small><b style="font-size:15px;line-height:23px">Bromo</b>'}</button>`}).join('');
+function day(n,keep){cur=n;$$('[data-day]').forEach(e=>e.setAttribute('aria-selected',+e.dataset.day===n));S.tab=n;save();wall(n);renderPlan();mday(n);if(!keep&&scrollY>120)scrollTo(0,0)}
+
+/* ---------- tempat ---------- */
+let cat='Semua';
+function renderT(){
+ const q=$('q').value.trim().toLowerCase(),o=$('sort').value;
+ const pool=all.filter(i=>i.extra||(i.id!=='naik'&&i.id!=='gala'&&i.id!=='bromo'&&i.id!=='oleh'));
+ const C=i=>i.cat||({bakso:'Kuliner',oen:'Kuliner',ketan:'Kuliner',rawon:'Kuliner',chan:'Cafe',rasa:'Cafe',burn:'Cafe',moru:'Cafe',coban:'Alam',para:'Alam'})[i.id]||'Wisata';
+ const l=pool.filter(i=>(cat==='Semua'||C(i)===cat)&&i.name.toLowerCase().includes(q)).sort((a,b)=>o==='dekat'?far(a.id)-far(b.id):o==='rating'?(b.rating||0)-(a.rating||0)||(b.count||0)-(a.count||0):a.lo-b.lo);
+ const inDay=i=>i.extra?S.add[i.id]:DAYS.findIndex(d=>d.items.includes(i)&&!i.alt);
+ $('n').textContent=l.length+' tempat';$('dice').hidden=!!q;
+ $('tiles').innerHTML=l.map(i=>{const n=inDay(i);return `<button class="tile" data-open="${i.id}">${img(i.id,400,533)}${n>=0?`<span class="tag">${DAYS[n].tab}</span>`:''}<span class="cap"><h3>${i.name}</h3><p>${[i.rating?'★ '+dec(i.rating):'',G[i.id]?dec(far(i.id).toFixed(1))+' km':''].filter(Boolean).join(', ')}</p><p>${price(i)}</p></span></button>`}).join('')||'<div class="none g">Gak ada yang namanya itu. Coba kata lain, atau pilih Semua.</div>';
+ $('cats').innerHTML=['Semua','Cafe','Kuliner','Wisata','Alam'].map(c=>`<button data-cat="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
 }
-$('tabs').innerHTML=DAYS.map((d,n)=>`<button class="btn" role="tab" data-t="${n}">${d.tab}</button>`).join('');
-const io='IntersectionObserver'in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);setTimeout(()=>e.target.classList.remove('reveal','in'),700)}}),{threshold:.05}):null;
-function observe(){document.querySelectorAll('.reveal').forEach(e=>io?io.observe(e):e.classList.remove('reveal'))}
-function show(n){cur=n;document.querySelectorAll('[data-day]').forEach(e=>e.hidden=+e.dataset.day!==n);document.querySelectorAll('[data-t]').forEach(e=>e.setAttribute('aria-selected',+e.dataset.t===n));S.tab=n;save()}
+$('q').addEventListener('input',renderT);$('sort').addEventListener('change',renderT);
+const DICE={makan:()=>['bakso','rawon','ketan'].map(byId).concat(EXTRA.filter(i=>i.cat==='Kuliner')),cafe:()=>['chan','rasa','moru'].map(byId).concat(EXTRA.filter(i=>i.cat==='Cafe')),hujan:()=>['angkut','jtp3','mall'].map(byId)};
+
+/* ---------- detail ---------- */
+let shown;
+function fill(id){
+ const i=byId(id),f=F[id],v=TT[id]||[];shown=id;
+ const fact=(a,b)=>b?`<div class="f"><span>${a}</span><b>${b}</b></div>`:'';
+ $('dlg').innerHTML=`<div class="med" id="med">${img(id,1000,688)}<span class="src g">${f[2]?'Foto: '+f[2]:'Foto contoh, bukan tempatnya'}</span></div><div class="grab" id="grab"></div><button class="x g" data-close aria-label="Tutup">${ic('x')}</button>
+ <div class="in"><h2 id="dt">${i.name}</h2><p>${i.desc}</p>
+ <div class="quick"><a class="pri" href="${routeUrl(i)}" target="_blank" rel="noopener">${ic('route')}Rute</a>${pos(id)?`<button data-see="${id}">${ic('map')}Peta</button>`:''}${v.length?`<button data-play="0">${ic('play')}Video</button>`:''}<a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(place(i))}" target="_blank" rel="noopener">${ic('photo')}Foto</a></div>
+ <div class="facts">${fact('Harga',price(i)+(i.free||i.noprice?'':' per orang')+(i.est?', perkiraan':''))}${fact('Dari homestay',dist(id))}${fact(i.extra?'Jam buka':'Jam di rencana',i.extra?i.hours:i.time)}${i.rating?fact('Rating Google',`★ ${dec(i.rating)} dari ${i.count.toLocaleString('id-ID')} ulasan`):''}${!i.free&&(!i.extra||S.add[id]!=null)?`<label class="f"><span>Hitung di budget</span><input class="sw" type="checkbox" data-bud="${id}" ${inB(i)?'checked':''}></label>`:''}</div>
+ ${i.tip?`<div class="tip"><b>Biar gak salah</b>${i.tip}</div>`:''}
+ ${i.extra?`<h3>Masukin ke hari</h3><div class="pickday">${DAYS.slice(0,4).map((d,n)=>`<button class="btn ${S.add[id]===n?'on':''}" aria-pressed="${S.add[id]===n}" data-add="${n}">${d.tab}</button>`).join('')}</div>`:''}
+ ${v.length?`<h3>Review di TikTok</h3><div class="facts">${v.map(([u],n)=>`<button class="vid" data-play="${n}"><i>${ic('play')}</i><span>@${u}${RESMI.includes(u)?' <small>akun tempatnya</small>':''}</span></button>`).join('')}</div>`:''}</div>`;
+}
+function openD(id){fill(id);if(!$('dlg').open){$('dlg').showModal();document.documentElement.style.overflow='hidden';history.pushState({d:1},'')}$('dlg').scrollTop=0}
+$('dlg').addEventListener('close',()=>{$('dlg').innerHTML='';document.documentElement.style.overflow='';if(history.state?.d)history.back()});
+addEventListener('popstate',()=>{if($('dlg').open)$('dlg').close()});
+function play(n){const [u,v]=TT[shown][n];$('med').innerHTML=`<iframe src="https://www.tiktok.com/player/v1/${v}?autoplay=1&rel=0&description=1" title="Video TikTok @${u}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe><a class="btn" style="margin:10px 18px 0;display:flex" href="https://www.tiktok.com/@${u}/video/${v}" target="_blank" rel="noopener">Buka di aplikasi TikTok</a>`;$('dlg').scrollTo({top:0,behavior:'smooth'})}
+let y0=null;
+$('dlg').addEventListener('pointerdown',e=>{if(e.target.id==='grab'){y0=e.clientY;e.target.setPointerCapture(e.pointerId)}});
+$('dlg').addEventListener('pointermove',e=>{if(y0!=null)$('dlg').style.transform=`translateY(${Math.max(0,e.clientY-y0)}px)`});
+['pointerup','pointercancel'].forEach(t=>$('dlg').addEventListener(t,e=>{if(y0==null)return;const d=e.clientY-y0;y0=null;$('dlg').style.transform='';if(t==='pointerup'&&d>90)$('dlg').close()}));
 
 /* ---------- peta ---------- */
-let map,layer,hereMk,watch,lines={};
+let map,layer,hereMk,watch,mcur=0,pins={},sel='home',pts=[];const lines={};
 const decode=s=>Object.fromEntries(s.split(';').map(p=>{const [k,v]=p.split(':'),n=v.split(',').map(Number),a=[];let y=0,x=0;for(let j=0;j<n.length;j+=2){y+=n[j];x+=n[j+1];a.push([y/1e4,x/1e4])}return [k,a]}));
-const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-function sheet(id){
- if(id==='home'){$('sheet').innerHTML=`${pic('naik')}<div><h3>Homestay Sakinah</h3><p>Jl. Gondorejo 892, Oro-Oro Ombo, Batu</p>${link('https://share.google/deBbvTfWPLG0KBThH','Buka lokasi','pri')}</div>`;return}
- const i=byId(id);
- $('sheet').innerHTML=`${pic(id)}<div><h3>${nm(i)}</h3><p>${dist(id)}</p>${link(routeUrl(i),'Rute','pri')} <button class="btn" data-open="${id}">Detail</button></div>`;
- if(!lines[id]&&map&&pos(id))fetch(`https://router.project-osrm.org/route/v1/driving/${HOME[1]},${HOME[0]};${pos(id)[1]},${pos(id)[0]}?overview=full&geometries=geojson`).then(r=>r.json()).then(r=>{if(lines[id])return;lines[id]=L.polyline(r.routes[0].geometry.coordinates.map(c=>[c[1],c[0]]),{color:'#e4572e',weight:6,interactive:false}).addTo(map)}).catch(()=>{});
- Object.entries(lines).forEach(([k,l])=>l.setStyle({color:k===id?'#e4572e':'#0f7a5a',weight:k===id?6:3,opacity:k===id?1:.45}));lines[id]?.bringToFront();
+$('mdays').innerHTML=DAYS.slice(0,4).map((d,n)=>`<button data-m="${n}">${d.tab}</button>`).join('')+'<button data-m="all">Semua</button>';
+const mcard=i=>i?`<article class="mc g" data-c="${i.id}">${img(i.id,200,200)}<div><h3>${i.name}</h3><p>${dist(i.id)}</p><a class="btn pri" href="${routeUrl(i)}" target="_blank" rel="noopener">Rute</a> <button class="btn" data-open="${i.id}">Detail</button></div></article>`:`<article class="mc g" data-c="home">${img('naik',200,200)}<div><h3>Homestay Sakinah</h3><p>Jl. Gondorejo 892, Oro-Oro Ombo</p><a class="btn pri" href="${HOMEURL}" target="_blank" rel="noopener">Buka lokasi</a></div></article>`;
+function fit(){if(map)map.fitBounds(pts.length>1?pts:[HOME,HOME],{paddingTopLeft:[36,96],paddingBottomRight:[36,wide.matches?170:240],maxZoom:14,animate:false})}
+function mday(n){
+ if(!map||n===4&&(n='all'))if(!map)return;
+ mcur=n;$$('[data-m]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.m===String(n)));
+ const l=(n==='all'?all.filter(i=>!i.extra||S.add[i.id]!=null):dayItems(n)).filter(i=>i.id!=='naik'&&pos(i.id));
+ layer.clearLayers();pins={};pts=[HOME];
+ l.forEach((i,k)=>{pts.push(pos(i.id));pins[i.id]=L.marker(pos(i.id),{title:i.name,icon:L.divIcon({className:'',html:`<div class="pin" style="background-image:url('${url(i.id,120,120)}')">${n==='all'?'':`<b>${k+1}</b>`}</div>`,iconSize:[44,44]})}).on('click',()=>pick(i.id,true)).addTo(layer)});
+ $('cards').innerHTML=mcard()+l.map(mcard).join('');$('cards').scrollLeft=0;pick('home');fit();
 }
-function drawDay(n){
- if(!map)return;layer.clearLayers();
- document.querySelectorAll('[data-m]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.m===String(n)));
- const items=(n==='all'?all.filter(i=>!i.extra||S.add[i.id]!=null):dayItems(n)).filter(i=>i.id!=='naik'&&pos(i.id)),pts=[HOME];
- items.forEach((i,k)=>{const p=pos(i.id);if(i.id!=='bromo')pts.push(p);
-  L.marker(p,{title:nm(i),icon:L.divIcon({className:'',html:`<div class="pin"><b>${k+1}</b></div>`,iconSize:[30,30],iconAnchor:[15,34]})}).on('click',()=>sheet(i.id)).addTo(layer)});
- map.fitBounds(pts,{paddingTopLeft:[40,70],paddingBottomRight:[40,150],maxZoom:14,animate:false});
+function pick(id,fromPin){
+ sel=id;Object.entries(pins).forEach(([k,m])=>{m.getElement()?.firstElementChild.classList.toggle('sel',k===id);m.setZIndexOffset(k===id?800:0)});
+ Object.entries(lines).forEach(([k,l])=>l.setStyle({opacity:k===id?.95:pins[k]?.28:0,weight:k===id?6:4}));lines[id]?.bringToFront();
+ if(fromPin){const c=document.querySelector(`[data-c="${id}"]`);if(c)$('cards').scrollTo({left:c.offsetLeft-($('cards').clientWidth-c.clientWidth)/2,behavior:'smooth'})}
+ if(!lines[id]&&map&&id!=='home'&&pos(id)){const p=pos(id);fetch(`https://router.project-osrm.org/route/v1/driving/${HOME[1]},${HOME[0]};${p[1]},${p[0]}?overview=full&geometries=geojson`).then(r=>r.json()).then(r=>{if(lines[id])return;lines[id]=L.polyline(r.routes[0].geometry.coordinates.map(c=>[c[1],c[0]]),{color:'#0a7aff',weight:6,opacity:0,interactive:false}).addTo(map);pick(sel)}).catch(()=>{})}
 }
+let st;$('cards').addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const c=$('cards'),m=c.scrollLeft+c.clientWidth/2;let b,bd=1e9;[...c.children].forEach(e=>{const d=Math.abs(e.offsetLeft+e.clientWidth/2-m);if(d<bd){bd=d;b=e}});
+ if(c.scrollLeft<4)b=c.firstElementChild;if(c.scrollLeft>c.scrollWidth-c.clientWidth-4&&c.scrollLeft>4)b=c.lastElementChild;
+ const id=b?.dataset.c;if(id&&id!==sel){pick(id);const p=pos(id);if(p)map.panTo(p)}},140)},{passive:true});
 function initMap(){
- if(!window.L){$('map').textContent='Peta gagal dimuat. Pakai tombol Rute.';return}
- map=L.map('map',{minZoom:9,maxZoom:18,scrollWheelZoom:false}).setView(HOME,12);
- map.attributionControl.setPrefix(false);
- // peta jalan asli; kalau diblokir, garis rute di bawahnya tetap tampil
+ if(!window.L){$('map').innerHTML='<p style="color:#17252a;padding:110px 24px">Peta gak kebuka. Cek internet, atau pakai tombol Rute buat buka Google Maps.</p>';return}
+ map=L.map('map',{minZoom:9,maxZoom:18,zoomControl:false}).setView(HOME,12);map.attributionControl.setPrefix(false);
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
- Object.entries(decode(ROUTE)).forEach(([k,a])=>lines[k]=L.polyline(a,{color:'#0f7a5a',weight:3,opacity:.45,interactive:false}).addTo(map));
+ Object.entries(decode(ROUTE)).forEach(([k,a])=>lines[k]=L.polyline(a,{color:'#0a7aff',weight:4,opacity:0,interactive:false}).addTo(map));
  layer=L.layerGroup().addTo(map);
- L.marker(HOME,{title:'Homestay',zIndexOffset:900,icon:L.divIcon({className:'',html:'<div class="pin home"><b>⌂</b></div>',iconSize:[38,38],iconAnchor:[19,44]})}).on('click',()=>sheet('home')).addTo(map);
- hereMk=L.marker(pos(S.here||'home')||HOME,{title:'Posisi kita',interactive:false,zIndexOffset:1000,icon:L.divIcon({className:'',html:'<div class="here"></div>',iconSize:[18,18]})}).addTo(map);
- sheet('home');
+ L.marker(HOME,{title:'Homestay',zIndexOffset:700,icon:L.divIcon({className:'',html:`<div class="pin home">${ic('home')}</div>`,iconSize:[44,44]})}).on('click',()=>pick('home',true)).addTo(map);
 }
-function stopGps(){if(watch!=null)navigator.geolocation.clearWatch(watch);watch=null;$('gps').classList.remove('on')}
+let mt;const say=(t,ms)=>{$('msg').textContent=t;$('msg').hidden=false;clearTimeout(mt);if(ms)mt=setTimeout(()=>$('msg').hidden=true,ms)};
 $('gps').onclick=()=>{
- if(watch!=null){stopGps();$('gps').textContent='◎ Lokasi gw';return}
- const fail=()=>{stopGps();$('gps').textContent='GPS gak bisa di sini'};
- if(!navigator.geolocation||!map)return fail();
- let first=true;$('gps').textContent='Nyari…';
- watch=navigator.geolocation.watchPosition(p=>{const c=[p.coords.latitude,p.coords.longitude];hereMk.setLatLng(c);$('gps').textContent='● Live';$('gps').classList.add('on');if(first){first=false;map.setView(c,15)}},fail,{enableHighAccuracy:true,timeout:15000});
+ const off=()=>{if(watch!=null)navigator.geolocation.clearWatch(watch);watch=null;$('gps').classList.remove('on')};
+ if(watch!=null){off();hereMk?.remove();hereMk=null;return}
+ if(!navigator.geolocation||!map)return say('Lokasi gak bisa dipakai di browser ini',4000);
+ let first=true;say('Nyari lokasi lu…');
+ watch=navigator.geolocation.watchPosition(p=>{const c=[p.coords.latitude,p.coords.longitude];if(!hereMk)hereMk=L.marker(c,{title:'Lokasi lu',interactive:false,zIndexOffset:1000,icon:L.divIcon({className:'',html:'<div class="here"></div>',iconSize:[20,20]})}).addTo(map);hereMk.setLatLng(c);$('gps').classList.add('on');if(first){first=false;$('msg').hidden=true;map.setView(c,14)}},()=>{off();say('Izinin akses lokasi di browser dulu, terus coba lagi',5000)},{enableHighAccuracy:true,timeout:15000});
 };
-$('mchips').innerHTML=DAYS.map((d,n)=>`<button class="btn" data-m="${n}">${d.tab}</button>`).join('')+'<button class="btn" data-m="all">Semua</button>';
-const start0=Date.parse('2026-12-31T00:00:00+07:00'),today=Math.floor((Date.now()-start0)/864e5);
-const start=today>=0&&today<4?today:S.tab??0;
-cur=start;renderDays();renderX();initMap();drawDay(start);show(start);
-$('q').addEventListener('input',renderX);
-function tick(){const d=start0-Date.now();if(d<=0){$('cd').innerHTML=today<4?`<span class="pill">Hari ke-${today+1}, gas!</span>`:'';return}
- $('cd').innerHTML=[[d/864e5,'hari'],[d/36e5%24,'jam'],[d/6e4%60,'menit'],[d/1e3%60,'detik']].map(([v,t])=>`<div><b>${Math.floor(v)}</b><small>${t}</small></div>`).join('')}
-tick();setInterval(tick,1000);
-(async()=>{try{
- const ids=EXTRA.map(i=>i.id),pts=[HOME].concat(ids.map(pos)).map(p=>p[1]+','+p[0]).join(';');
- const r=await (await fetch(`https://router.project-osrm.org/table/v1/driving/${pts}?sources=0&annotations=distance,duration`)).json();
- ids.forEach((id,k)=>{if(r.distances[0][k+1]!=null){G[id][0]=Math.round(r.distances[0][k+1]/100)/10;G[id][1]=Math.round(r.durations[0][k+1]/60)}});
- renderX();renderDays();
-}catch(e){}})();
-const secs=['rundown','jelajah','peta','budget','ceklis'];
-addEventListener('scroll',()=>{let cur='';secs.forEach(k=>{if($(k).getBoundingClientRect().top<innerHeight*.45)cur=k});document.querySelectorAll('.tabbar a').forEach(x=>x.classList.toggle('on',x.hash==='#'+cur))},{passive:true});
 
-/* ---------- ceklis, budget ---------- */
-const lists=(id,arr)=>$(id).innerHTML=arr.map((t,n)=>`<label><input type="checkbox" data-d="${id+n}" ${S['d_'+id+n]?'checked':''}><span>${t}</span></label>`).join('');
-lists('prep',PREP);lists('pack',PACK);
+/* ---------- siapin ---------- */
+const lists=(id,arr)=>$(id).innerHTML=arr.map((t,n)=>`<label class="todo"><input type="checkbox" data-d="${id+n}" ${S['d_'+id+n]?'checked':''}><span>${t}</span></label>`).join('');
+const DEF={hotel:400000,trans:500000},num=k=>S[k]!=null&&S[k]!==''?+S[k]||0:DEF[k];
 function calc(){
- const main=all.filter(i=>!i.alt),done=main.filter(i=>S['d_'+i.id]).length;
- $('prog').textContent=`${done} dari ${main.length} agenda utama beres.`;$('bari').style.width=done/main.length*100+'%';
- const pax=Math.max(1,+$('pax').value||1),h=(+$('hotel').value||0)*3,t=(+$('trans').value||0)*4;
- let lo=0,hi=0;all.filter(i=>!i.free&&inB(i)).forEach(i=>{lo+=i.lo*pax;hi+=i.hi*pax});
- $('bAct').textContent=range(lo,hi);$('bHot').textContent=rp(h);$('bTr').textContent=rp(t);
- $('bTot').textContent=range(lo+h+t,hi+h+t);$('bSafe').textContent=range((lo+h+t)*1.15,(hi+h+t)*1.15);
+ const pax=Math.max(1,+S.pax||2),h=num('hotel')*3,t=num('trans')*4,l=all.filter(i=>!i.free&&(!i.extra||S.add[i.id]!=null));
+ let lo=0,hi=0;l.filter(inB).forEach(i=>{lo+=i.lo*pax;hi+=i.hi*pax});
+ $('pax').textContent=pax;$('bWho').textContent=`Perkiraan buat ${pax} orang`;$('bAct').textContent=range(lo,hi);$('bHot').textContent=rp(h);$('bTr').textContent=rp(t);
+ $('bTot').textContent=range(lo+h+t,hi+h+t);$('bSafe').textContent=`Biar aman, siapin ${rp((hi+h+t)*1.15)}`;
+ $('bList').innerHTML=l.map(i=>`<label class="f"><span>${i.name}<br><small style="color:var(--mut)">${price(i)} per orang</small></span><input class="sw" type="checkbox" data-bud="${i.id}" ${inB(i)?'checked':''}></label>`).join('');
 }
-['pax','hotel','trans'].forEach(k=>{if(S[k]!=null)$(k).value=S[k];$(k).addEventListener('input',()=>{S[k]=$(k).value;save();calc()})});
-document.addEventListener('change',e=>{const {d}=e.target.dataset;if(d){S['d_'+d]=e.target.checked;save()}});
-$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.it'))open(e.target.dataset.open)});
-let armed=false;
+['hotel','trans'].forEach(k=>{const e=$(k),fm=()=>e.value=num(k).toLocaleString('id-ID');fm();e.addEventListener('input',()=>{S[k]=e.value.replace(/\D/g,'');save();calc();const n=S[k];e.value=n?(+n).toLocaleString('id-ID'):''});e.addEventListener('blur',fm)});
+function sub(s){$$('[data-s]').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===s));$('s-budget').hidden=s!=='budget';$('s-ceklis').hidden=s!=='ceklis'}
+$('credit').innerHTML='Harga dicek 28 Des 2026 dari sumber pihak ketiga, jadi cek lagi sebelum bayar. Rating dan jam buka dari Google. Jarak dari OSRM (© OpenStreetMap contributors), belum ngitung macet. Video dipilih dari caption-nya. Foto dari Unsplash: '+[...new Set(Object.values(F).concat(WALL).map(f=>f[1]))].map(u=>`<a href="https://unsplash.com/@${u}" target="_blank" rel="noopener">@${u}</a>`).join(', ')+'.';
+
+/* ---------- klik ---------- */
+let armed;
+document.addEventListener('change',e=>{const {d,bud}=e.target.dataset;if(d){S['d_'+d]=e.target.checked;save()}if(bud){S['b_'+bud]=e.target.checked;save();calc();if(!$('dlg').open)document.querySelector(`#bList [data-bud="${bud}"]`)?.focus()}});
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let x;
- if(x=q('[data-tick]')){const id=x.dataset.tick,v=!S['d_'+id];S['d_'+id]=v;x.setAttribute('aria-pressed',v);x.closest('.it').classList.toggle('done',v);save();calc()}
- else if(q('[data-close]'))$('dlg').close();
- else if(x=q('[data-bud]')){const i=byId(x.dataset.bud),v=!inB(i);S['b_'+i.id]=v;x.classList.toggle('on',v);x.setAttribute('aria-pressed',v);save();calc()}
- else if(x=q('[data-add]')){const [id,n]=x.dataset.add.split('|');if(S.add[id]===+n){delete S.add[id];S['b_'+id]=false}else{S.add[id]=+n;S['b_'+id]=true}save();renderDays();renderX();drawDay(cur);calc();$('dlg').close();open(id)}
- else if(x=q('[data-cat]')){cat=x.dataset.cat;renderX()}
- else if(x=q('[data-sort]')){order=x.dataset.sort;renderX()}
- else if(x=q('[data-see]')){const id=x.dataset.see;if(!map)return;$('dlg').close();const n=DAYS.findIndex((d,n)=>dayItems(n).some(i=>i.id===id));if(n>=0)drawDay(n);else{drawDay(cur);L.marker(pos(id),{icon:L.divIcon({className:'',html:'<div class="pin"><b>★</b></div>',iconSize:[30,30],iconAnchor:[15,34]})}).on('click',()=>sheet(id)).addTo(layer)}sheet(id);map.setView(pos(id),14,{animate:false});$('peta').scrollIntoView()}
- else if(x=q('[data-here]')){stopGps();$('gps').textContent='◎ Lokasi gw';S.here=x.dataset.here;save();hereMk?.setLatLng(pos(S.here));x.textContent='✓ Kita di sini'}
- else if(x=q('[data-open]'))open(x.dataset.open);
- else if(x=q('[data-t]'))show(+x.dataset.t);
- else if(x=q('[data-m]'))drawDay(x.dataset.m==='all'?'all':+x.dataset.m);
- else if(x=q('[data-p]')){const a=PICK[x.dataset.p],o=$('pickout');o.textContent=a[Math.random()*a.length|0];o.classList.remove('pop');void o.offsetWidth;o.classList.add('pop')}
- else if(x=q('#reset')){if(!armed){armed=true;x.textContent='Pencet sekali lagi buat reset';setTimeout(()=>{armed=false;x.textContent='Reset semua ceklis'},3000);return}
-  try{localStorage.removeItem(KEY)}catch(e){}location.reload?.();S={add:{}};armed=false;
-  document.querySelectorAll('input[data-d]').forEach(c=>c.checked=false);document.querySelectorAll('[data-tick]').forEach(c=>c.setAttribute('aria-pressed',false));
-  document.querySelectorAll('.it').forEach(c=>c.classList.remove('done'));$('pax').value=2;$('hotel').value=400000;$('trans').value=500000;x.textContent='Reset semua ceklis';calc()}
+ if(x=q('[data-tick]')){const k='d_'+x.dataset.tick;S[k]=!S[k];save();x.setAttribute('aria-pressed',S[k]);setTimeout(renderPlan,S[k]?320:0)}
+ else if(q('[data-close]')||e.target===$('dlg'))$('dlg').close();
+ else if(x=q('[data-play]'))play(+x.dataset.play);
+ else if(x=q('[data-add]')){const n=+x.dataset.add,id=shown,on=S.add[id]!==n;if(on)S.add[id]=n;else delete S.add[id];S['b_'+id]=on;save();const t=$('dlg').scrollTop;fill(id);$('dlg').scrollTop=t;renderPlan();renderT();calc();mday(mcur)}
+ else if(x=q('[data-see]')){const id=x.dataset.see;$('dlg').close();const n=DAYS.slice(0,4).findIndex((d,n)=>dayItems(n).some(i=>i.id===id));mday(n>=0?n:'all');go('peta');
+  if(!map||id==='naik')return;if(!pins[id]){const i=byId(id);pins[id]=L.marker(pos(id),{icon:L.divIcon({className:'',html:`<div class="pin" style="background-image:url('${url(id,120,120)}')"></div>`,iconSize:[44,44]})}).on('click',()=>pick(id,true)).addTo(layer);$('cards').insertAdjacentHTML('beforeend',mcard(i))}
+  map.setView(pos(id),14,{animate:false});pick(id,true)}
+ else if(x=q('[data-open]'))openD(x.dataset.open);
+ else if(x=q('.dock [data-v]')){if(x.dataset.v===document.body.dataset.v)scrollTo({top:0,behavior:'smooth'});else go(x.dataset.v)}
+ else if(x=q('[data-day]'))day(+x.dataset.day);
+ else if(q('[data-addto]')){scr.tempat=0;go('tempat')}
+ else if(x=q('[data-m]'))mday(x.dataset.m==='all'?'all':+x.dataset.m);
+ else if(x=q('[data-cat]')){cat=x.dataset.cat;renderT()}
+ else if(x=q('[data-dice]')){const a=DICE[x.dataset.dice]().filter(i=>i.id!==shown);openD(a[Math.random()*a.length|0].id)}
+ else if(x=q('[data-pax]')){S.pax=Math.min(20,Math.max(1,(+S.pax||2)+ +x.dataset.pax));save();calc()}
+ else if(x=q('[data-s]'))sub(x.dataset.s);
+ else if(x=q('#reset')){if(!armed){armed=setTimeout(()=>{armed=0;x.textContent='Kosongin semua ceklis'},3500);x.textContent='Yakin? Pencet sekali lagi';return}
+  clearTimeout(armed);armed=0;x.textContent='Kosongin semua ceklis';Object.keys(S).filter(k=>k.startsWith('d_')).forEach(k=>delete S[k]);save();lists('prep',PREP);lists('pack',PACK);renderPlan()}
 });
-calc();
+
+/* ---------- mulai ---------- */
+const start0=Date.parse('2026-12-31T00:00:00+07:00'),diff=(start0-Date.now())/864e5,today=Math.floor(-diff);
+$('count').innerHTML=diff>0?`<b>${Math.ceil(diff)}</b><span>hari lagi</span>`:today<4?`<b>${today+1}</b><span>hari ke</span>`:'';
+if(diff<=0&&today<4)$('count').innerHTML=`<span>Hari ke</span><b>${today+1}</b>`;
+lists('prep',PREP);lists('pack',PACK);sub('budget');calc();renderT();initMap();
+day(today>=0&&today<4?today:S.tab??0,true);go('rencana');
+wide.addEventListener('change',()=>{map?.invalidateSize();fit()});
+(async()=>{try{
+ const ids=EXTRA.map(i=>i.id),p=[HOME].concat(ids.map(pos)).map(p=>p[1]+','+p[0]).join(';');
+ const r=await (await fetch(`https://router.project-osrm.org/table/v1/driving/${p}?sources=0&annotations=distance,duration`)).json();
+ ids.forEach((id,k)=>{if(r.distances[0][k+1]!=null){G[id][0]=Math.round(r.distances[0][k+1]/100)/10;G[id][1]=Math.round(r.durations[0][k+1]/60)}});
+ renderT();renderPlan();
+}catch(e){}})();
 </script>
 </body>
 </html>
