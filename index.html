@@ -423,10 +423,11 @@ function fill(id){
  ${!['naik','bromo'].includes(id)?`<h3>Masukin ke hari</h3><div class="pickday">${DAYS.slice(0,4).map((d,n)=>`<button class="btn ${isIn(n,id)?'on':''}" aria-pressed="${isIn(n,id)}" data-add="${n}">${d.tab}</button>`).join('')}</div>`:''}
  ${v.length?`<h3>Review di TikTok</h3><div class="facts">${v.map(([u],n)=>`<button class="vid" data-play="${n}"><i>${ic('play')}</i><span>@${u}${RESMI.includes(u)?' <small>akun tempatnya</small>':''}</span></button>`).join('')}</div>`:''}</div>`;
 }
+let pushed=false; // satu catatan riwayat per lembar, biar tombol back nutup lembar dan gak keluar web
 function openD(id){if(!$('dlg').open)ctx=null;fill(id);showD()}
-function showD(){if(!$('dlg').open){$('dlg').showModal();document.documentElement.style.overflow='hidden';history.pushState({d:1},'')}$('dlg').scrollTop=0}
-$('dlg').addEventListener('close',()=>{$('dlg').innerHTML='';document.documentElement.style.overflow='';if(history.state?.d)history.back()});
-addEventListener('popstate',()=>{if($('dlg').open)$('dlg').close()});
+function showD(){if(!$('dlg').open){$('dlg').showModal();document.documentElement.style.overflow='hidden';if(!pushed){pushed=true;history.pushState({d:1},'')}}$('dlg').scrollTop=0}
+$('dlg').addEventListener('close',()=>{if($('dlg').open)return;$('dlg').innerHTML='';document.documentElement.style.overflow='';if(pushed){pushed=false;history.back()}});
+addEventListener('popstate',()=>{if($('dlg').open){pushed=false;$('dlg').close()}});
 function play(n){const [u,v]=TT[shown][n];$('med').innerHTML=`<iframe src="https://www.tiktok.com/player/v1/${v}?autoplay=1&rel=0&description=1" title="Video TikTok @${u}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe><a class="btn" style="margin:10px 18px 0;display:flex" href="https://www.tiktok.com/@${u}/video/${v}" target="_blank" rel="noopener">Buka di aplikasi TikTok</a>`;$('dlg').scrollTo({top:0,behavior:'smooth'})}
 let y0=null;
 $('dlg').addEventListener('pointerdown',e=>{if(e.target.id==='grab'){y0=e.clientY;e.target.setPointerCapture(e.pointerId)}});
