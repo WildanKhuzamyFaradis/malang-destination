@@ -65,13 +65,13 @@ h1,.dayt{text-shadow:0 1px 14px #0007}
 .tile{position:relative;display:block;border-radius:24px;overflow:hidden;aspect-ratio:3/4;width:100%;transition:transform .15s;box-shadow:0 8px 24px #0003}.tile img{position:absolute;inset:0;width:100%;height:100%}
 .tile::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px .5px #ffffff73,inset 0 0 0 .5px #ffffff33;pointer-events:none}
 .cap{position:absolute;inset:auto 0 0;padding:44px 13px 13px;background:linear-gradient(#0a141800,#0a1418b3 45%,#0a1418e6)}.cap h3{font-size:16px;font-weight:600;letter-spacing:-.01em}.cap p{font-size:13px;color:#ffffffd1;margin-top:3px}
-.tag{position:absolute;right:9px;top:9px;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:600;background:var(--green);color:#04240e}
+.duo{display:flex;gap:12px}.tag{position:absolute;right:9px;top:9px;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:600;background:var(--green);color:#04240e}
 .dice{padding:14px;margin-top:10px}.dice h3{font-size:17px}.dice p{font-size:14px;color:var(--mut);margin:2px 0 12px}.dice div{display:flex;gap:8px}.dice .btn{flex:1;padding:0 8px}
 .none{grid-column:1/-1;padding:24px;text-align:center}
 
 /* peta */
 #v-peta{position:fixed;inset:0;visibility:hidden;z-index:1}body[data-v=peta] #v-peta{visibility:visible}
-#map{position:absolute;inset:0;background:#dfe6df;font:inherit}.leaflet-tile-pane{filter:saturate(.8) contrast(.96) brightness(1.03)}
+#map{position:absolute;inset:0;background:#dfe6df;font:inherit}.leaflet-tile-pane{filter:saturate(.6) contrast(.96) brightness(1.03)}
 .leaflet-container .leaflet-control-attribution{font-size:10px;background:#ffffffb8;color:#333}.leaflet-control-attribution a{color:#234}
 .leaflet-bottom.leaflet-right{bottom:calc(var(--dock) + 128px)}
 .mtop{position:absolute;z-index:500;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 12px);display:flex;gap:8px;max-width:560px}.mtop .seg{flex:1;min-width:0}.mtop .seg,.gps,.mc{--glass:#17252bcc}
@@ -131,7 +131,7 @@ dialog[open]{animation:up .36s cubic-bezier(.22,.9,.3,1)}@keyframes up{from{tran
 </section>
 
 <section class="view" id="v-tempat">
- <h1>Tempat</h1><p class="lead">Cari yang cocok, terus masukin ke rencana.</p>
+ <h1>Tempat</h1><p class="lead">Cari yang cocok, terus masukin ke rencana. Sebagian foto cuma contoh, tempat aslinya ada di video.</p>
  <label class="find g"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Cari nama tempat" aria-label="Cari nama tempat"></label>
  <div class="seg g" id="cats" aria-label="Jenis tempat"></div>
  <div class="dice g" id="dice"><h3>Dia bilang “terserah”?</h3><p>Pencet satu, langsung dipilihin.</p><div><button class="btn" data-dice="makan">Makan</button><button class="btn" data-dice="cafe">Cafe</button><button class="btn" data-dice="hujan">Lagi hujan</button></div></div>
@@ -272,9 +272,9 @@ X("parang","Alam","Coban Parang Tejo",-7.931998,112.512851,10000,25000,4.4,761,"
    Mau pakai foto sendiri? Taruh di folder photos/, lalu isi OWN, misalnya {bakso:'photos/bakso.jpg'} */
 const OWN={};
 const F={
-bakso:['1687425973269-af0d62587769','mans130192'],oen:['1597249536924-b226b1a1259d','kelseycurtis'],kayu:['1721879223016-96dbd4952ffd','filipephotographs','Kota Malang'],
+bakso:['1687425973269-af0d62587769','mans130192'],oen:['1597249536924-b226b1a1259d','kelseycurtis'],kayu:['1789886496195-4eaf7dff8a60','reuben_hu','Kayutangan'],
 naik:['1702992159379-80b8fd337cd7','fajriyan','Kota Batu'],bns:['1565009520170-c809ddd9ac3c','jimgade'],gala:['1772479020020-9bd8d2f577d0','kikiz'],
-jtp2:['1698792439327-1312ed82dc76','ep_petrus','Batu Secret Zoo'],jtp3:['1551016038-5687e313f6a8','ainikolov'],chan:['1754494590589-0d5ba1aed922','p_kuzovkova'],ketan:['1711161988375-da7eff032e45','michalali'],
+jtp2:['1698792439250-10b3e8d7bccd','ep_petrus','Batu Secret Zoo'],jtp3:['1551016038-5687e313f6a8','ainikolov'],chan:['1754494590589-0d5ba1aed922','p_kuzovkova'],ketan:['1711161988375-da7eff032e45','michalali'],
 sant:['1721436116304-8ba5e9f9f2f8','gakusuyama'],coban:['1689824780680-1bde7b477e16','inugcreate','Coban Rondo'],rasa:['1727081979210-ff973479b458','p_kuzovkova'],angkut:['1698139603263-f3b35e56abdd','ep_petrus','Museum Angkut'],para:['1536645088750-6d686586ec1a','kukuhnapaki','Gunung Banyak, Batu'],
 burn:['1622993288089-18298ec89b78','andreacaramello'],moru:['1785126959456-6e1387196141','danbegel'],rawon:['1677921739245-4efaa1914ef3','aldrinrachmanpradana'],mall:['1781967653059-f34f7f4f7365','declansun'],oleh:['1757901797529-dea7878b0919','missxnou'],bromo:['1602154663343-89fe0bf541ab','alessionord','Gunung Bromo'],
 awang:['1709548145082-04d0cde481d4','oliverguhr'],concrete:['1555396273-367ea4eb4db5','shawnanggg'],padda:['1723724537190-8062a9515ca8','wanderlandjournal'],blyss:['1761344788378-8e51e4735352','joestudios'],zombie:['1627743914480-5c0a391767f0','donhu06'],tenthirty:['1776516119225-92e9b4cb356c','mclee'],sangkudo:['1654693519854-175cee0fa7d6','anna_c_wilhelm'],calathea:['1692627806647-2ca49614fa44','jetztabertempo'],lafayette:['1770739538932-433941c1267e','clementproust'],dialoogi:['1693572292294-2f80e1d03cf1','alvianwidyatama'],
@@ -343,7 +343,7 @@ function renderT(){
  const l=pool.filter(i=>(cat==='Semua'||C(i)===cat)&&i.name.toLowerCase().includes(q)).sort((a,b)=>o==='dekat'?far(a.id)-far(b.id):o==='rating'?(b.rating||0)-(a.rating||0)||(b.count||0)-(a.count||0):a.lo-b.lo);
  const inDay=i=>i.extra?S.add[i.id]:DAYS.findIndex(d=>d.items.includes(i)&&!i.alt);
  $('n').textContent=l.length+' tempat';$('dice').hidden=!!q;
- $('tiles').innerHTML=l.map(i=>{const n=inDay(i);return `<button class="tile" data-open="${i.id}">${img(i.id,400,533)}${n>=0?`<span class="tag">${DAYS[n].tab}</span>`:''}<span class="cap"><h3>${i.name}</h3><p>${[i.rating?'★ '+dec(i.rating):'',G[i.id]?dec(far(i.id).toFixed(1))+' km':''].filter(Boolean).join(', ')}</p><p>${price(i)}</p></span></button>`}).join('')||'<div class="none g">Gak ada yang namanya itu. Coba kata lain, atau pilih Semua.</div>';
+ $('tiles').innerHTML=l.map(i=>{const n=inDay(i);return `<button class="tile" data-open="${i.id}">${img(i.id,400,533)}${n>=0?`<span class="tag">${DAYS[n].tab}</span>`:''}<span class="cap"><h3>${i.name}</h3><p class="duo">${i.rating?`<span>★ ${dec(i.rating)}</span>`:''}${G[i.id]?`<span>${dec(far(i.id).toFixed(1))} km</span>`:''}</p><p>${price(i)}</p></span></button>`}).join('')||'<div class="none g">Gak ada yang namanya itu. Coba kata lain, atau pilih Semua.</div>';
  $('cats').innerHTML=['Semua','Cafe','Kuliner','Wisata','Alam'].map(c=>`<button data-cat="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
 }
 $('q').addEventListener('input',renderT);$('sort').addEventListener('change',renderT);
@@ -375,7 +375,7 @@ $('dlg').addEventListener('pointermove',e=>{if(y0!=null)$('dlg').style.transform
 let map,layer,hereMk,watch,mcur=0,pins={},sel='home',pts=[];const lines={};
 const decode=s=>Object.fromEntries(s.split(';').map(p=>{const [k,v]=p.split(':'),n=v.split(',').map(Number),a=[];let y=0,x=0;for(let j=0;j<n.length;j+=2){y+=n[j];x+=n[j+1];a.push([y/1e4,x/1e4])}return [k,a]}));
 $('mdays').innerHTML=DAYS.slice(0,4).map((d,n)=>`<button data-m="${n}">${d.tab}</button>`).join('')+'<button data-m="all">Semua</button>';
-const mcard=i=>i?`<article class="mc g" data-c="${i.id}">${img(i.id,200,200)}<div><h3>${i.name}</h3><p>${dist(i.id)}</p><a class="btn pri" href="${routeUrl(i)}" target="_blank" rel="noopener">Rute</a> <button class="btn" data-open="${i.id}">Detail</button></div></article>`:`<article class="mc g" data-c="home">${img('naik',200,200)}<div><h3>Homestay Sakinah</h3><p>Jl. Gondorejo 892, Oro-Oro Ombo</p><a class="btn pri" href="${HOMEURL}" target="_blank" rel="noopener">Buka lokasi</a></div></article>`;
+const mcard=i=>i?`<article class="mc g" data-c="${i.id}">${img(i.id,200,200).replace('lazy','eager')}<div><h3>${i.name}</h3><p>${dist(i.id)}</p><a class="btn pri" href="${routeUrl(i)}" target="_blank" rel="noopener">Rute</a> <button class="btn" data-open="${i.id}">Detail</button></div></article>`:`<article class="mc g" data-c="home">${img('naik',200,200).replace('lazy','eager')}<div><h3>Homestay Sakinah</h3><p>Jl. Gondorejo 892, Oro-Oro Ombo</p><a class="btn pri" href="${HOMEURL}" target="_blank" rel="noopener">Buka lokasi</a></div></article>`;
 function fit(){if(map)map.fitBounds(pts.length>1?pts:[HOME,HOME],{paddingTopLeft:[36,96],paddingBottomRight:[36,wide.matches?170:240],maxZoom:14,animate:false})}
 function mday(n){
  if(!map||n===4&&(n='all'))if(!map)return;
